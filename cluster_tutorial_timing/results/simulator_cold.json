@@ -1,0 +1,470 @@
+{
+  "script": "scripts/cluster/simulator.py",
+  "run": "cold",
+  "copy": "/tmp/claude-1000/-home-jammy-Code-PyAutoLabs/2b6387df-aa9f-4f51-8ab2-53f222a66026/scratchpad/runs/sim_cold/autolens_workspace",
+  "cutout_present_at_start": null,
+  "workspace_copy_seconds": 1.0562006730006033,
+  "wrapper_install_seconds": 0.00010803999975905754,
+  "script_wall_seconds": 190.0457051380008,
+  "stage_sum_seconds": 190.039076174,
+  "untimed_gap_seconds": 0.006628964000810811,
+  "stages": [
+    {
+      "stage": "imports",
+      "start": 0.006628964000810811,
+      "seconds": 1.983329703999516,
+      "ran": true
+    },
+    {
+      "stage": "constants",
+      "start": 1.9899586680003267,
+      "seconds": 3.410699991945876e-05,
+      "ran": true,
+      "harness_wrapper_install_removed": 0.00010803999975905754
+    },
+    {
+      "stage": "grids_and_over_sampling",
+      "start": 1.9901008150000052,
+      "seconds": 1.15371967900046,
+      "ran": true
+    },
+    {
+      "stage": "galaxies_and_tracer",
+      "start": 3.1438204940004653,
+      "seconds": 0.023116841999581084,
+      "ran": true
+    },
+    {
+      "stage": "solver_setup",
+      "start": 3.1669373360000463,
+      "seconds": 0.056184485000812856,
+      "ran": true
+    },
+    {
+      "stage": "point_solves",
+      "start": 3.223121821000859,
+      "seconds": 9.565887948999261,
+      "ran": true
+    },
+    {
+      "stage": "point_dataset_build",
+      "start": 12.78900977000012,
+      "seconds": 7.52220003050752e-05,
+      "ran": true
+    },
+    {
+      "stage": "file_output_csv_json",
+      "start": 12.789084992000426,
+      "seconds": 0.019197695000002568,
+      "ran": true
+    },
+    {
+      "stage": "imaging_simulation",
+      "start": 12.808282687000428,
+      "seconds": 16.388420491000034,
+      "ran": true
+    },
+    {
+      "stage": "fits_output",
+      "start": 29.19670317800046,
+      "seconds": 0.07066466899959778,
+      "ran": true
+    },
+    {
+      "stage": "figures",
+      "start": 29.26736784700006,
+      "seconds": 160.77833729100075,
+      "ran": true
+    }
+  ],
+  "stage_boundaries": [
+    {
+      "stage": "imports",
+      "line": 1
+    },
+    {
+      "stage": "constants",
+      "line": 198
+    },
+    {
+      "stage": "grids_and_over_sampling",
+      "line": 279
+    },
+    {
+      "stage": "galaxies_and_tracer",
+      "line": 316
+    },
+    {
+      "stage": "solver_setup",
+      "line": 462
+    },
+    {
+      "stage": "point_solves",
+      "line": 469
+    },
+    {
+      "stage": "point_dataset_build",
+      "line": 500
+    },
+    {
+      "stage": "file_output_csv_json",
+      "line": 515
+    },
+    {
+      "stage": "imaging_simulation",
+      "line": 647
+    },
+    {
+      "stage": "fits_output",
+      "line": 663
+    },
+    {
+      "stage": "figures",
+      "line": 681
+    }
+  ],
+  "entry_points": {
+    "over_sample_size_via_radial_bins_from": {
+      "calls": 1,
+      "seconds": 0.4408534550002514,
+      "each": [
+        {
+          "start": 2.1011098090002633,
+          "seconds": 0.4408534550002514
+        }
+      ]
+    },
+    "CertifiedPointSolver.for_grid": {
+      "calls": 1,
+      "seconds": 0.004075885000020207,
+      "each": [
+        {
+          "start": 3.218494680000731,
+          "seconds": 0.004075885000020207
+        }
+      ]
+    },
+    "solve_with_flag": {
+      "calls": 2,
+      "seconds": 9.565463658000226,
+      "each": [
+        {
+          "start": 3.2231385740005862,
+          "seconds": 9.547381929999574
+        },
+        {
+          "start": 12.770690702000138,
+          "seconds": 0.01808172800065222
+        }
+      ]
+    },
+    "al.output_to_json": {
+      "calls": 3,
+      "seconds": 0.01731613500032836,
+      "each": [
+        {
+          "start": 12.78910454600009,
+          "seconds": 0.0018333739999434329
+        },
+        {
+          "start": 12.79096036700048,
+          "seconds": 0.0004998200001864461
+        },
+        {
+          "start": 12.792006098999991,
+          "seconds": 0.01498294100019848
+        }
+      ]
+    },
+    "al.output_to_csv": {
+      "calls": 1,
+      "seconds": 0.00027405299988458864,
+      "each": [
+        {
+          "start": 12.791474853000182,
+          "seconds": 0.00027405299988458864
+        }
+      ]
+    },
+    "al.galaxy_table_to_csv": {
+      "calls": 1,
+      "seconds": 0.00023085600059857825,
+      "each": [
+        {
+          "start": 12.791761376000068,
+          "seconds": 0.00023085600059857825
+        }
+      ]
+    },
+    "al.galaxy_models_to_csv": {
+      "calls": 3,
+      "seconds": 0.0011824099992736592,
+      "each": [
+        {
+          "start": 12.807071445000474,
+          "seconds": 0.0005052079995948588
+        },
+        {
+          "start": 12.807589922000261,
+          "seconds": 0.0004386649998195935
+        },
+        {
+          "start": 12.808040858000822,
+          "seconds": 0.00023853699985920684
+        }
+      ]
+    },
+    "SimulatorImaging.via_tracer_from": {
+      "calls": 1,
+      "seconds": 16.387831643000027,
+      "each": [
+        {
+          "start": 12.808864614000413,
+          "seconds": 16.387831643000027
+        }
+      ]
+    },
+    "aplt.fits_imaging": {
+      "calls": 1,
+      "seconds": 0.07062755599963566,
+      "each": [
+        {
+          "start": 29.196732267000698,
+          "seconds": 0.07062755599963566
+        }
+      ]
+    },
+    "aplt.subplot_point_dataset": {
+      "calls": 2,
+      "seconds": 0.6629939809999996,
+      "each": [
+        {
+          "start": 29.267377477000082,
+          "seconds": 0.5199627940000937
+        },
+        {
+          "start": 29.787350502000663,
+          "seconds": 0.1430311869999059
+        }
+      ]
+    },
+    "aplt.subplot_imaging_dataset": {
+      "calls": 1,
+      "seconds": 1.930578709000656,
+      "each": [
+        {
+          "start": 29.93039342300017,
+          "seconds": 1.930578709000656
+        }
+      ]
+    },
+    "aplt.subplot_tracer": {
+      "calls": 1,
+      "seconds": 156.45255807000012,
+      "each": [
+        {
+          "start": 31.8609815610007,
+          "seconds": 156.45255807000012
+        }
+      ]
+    },
+    "aplt.subplot_galaxies_images": {
+      "calls": 1,
+      "seconds": 1.7320782460001283,
+      "each": [
+        {
+          "start": 188.31355357100074,
+          "seconds": 1.7320782460001283
+        }
+      ]
+    }
+  },
+  "fit": null,
+  "error": null,
+  "environment": {
+    "python": "3.13.13",
+    "jax": "0.12.0.1",
+    "jaxlib": "0.12.0.1",
+    "numpy": "2.5.4",
+    "nautilus": "1.0.5",
+    "jax_backend": "cpu",
+    "jax_devices": [
+      "cpu:0"
+    ],
+    "jax_enable_x64": true,
+    "jax_compilation_cache_dir": "/home/jammy/.cache/pyauto_jax",
+    "cpu_model": "Intel(R) Core(TM) i9-10885H CPU @ 2.40GHz",
+    "cpu_count": 12,
+    "cpu_affinity": 12,
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "env": {
+      "NUMBA_CACHE_DIR": "/tmp/numba_cache",
+      "PYAUTO_HANDS": "/home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoHands",
+      "OPENBLAS_NUM_THREADS": "1",
+      "JAX_PLATFORM_NAME": "cpu",
+      "PYAUTO_MIND": "/home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoMind",
+      "PYAUTO_BRAIN": "/home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoBrain",
+      "JAX_PLATFORMS": "cpu",
+      "XLA_FLAGS": "--xla_disable_hlo_passes=constant_folding --xla_gpu_autotune_level=0 --xla_gpu_enable_triton_gemm=false",
+      "PYAUTO_TASK": "cluster-tutorial-timing",
+      "MPLCONFIGDIR": "/tmp/matplotlib",
+      "PYAUTO_HEART": "/home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoHeart",
+      "MPLBACKEND": "Agg",
+      "PYAUTO_ROOT": "/home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing",
+      "OMP_NUM_THREADS": "1",
+      "JAX_ENABLE_X64": "True",
+      "MKL_NUM_THREADS": "1",
+      "JAX_COMPILATION_CACHE_DIR": "/home/jammy/.cache/pyauto_jax",
+      "JAX_PERSISTENT_CACHE_MIN_COMPILE_TIME_SECS": "1"
+    },
+    "libraries": {
+      "autofit": {
+        "version": "2026.8.17.1",
+        "imported_from": "/home/jammy/Code/PyAutoLabs/fit/PyAutoFit/autofit/__init__.py",
+        "git": {
+          "path": "/home/jammy/Code/PyAutoLabs/fit/PyAutoFit",
+          "commit": "0c52ec05202c7e2063caf8c6aab367d2b07f0f66",
+          "branch": "main",
+          "tracked_changes": false
+        }
+      },
+      "autoarray": {
+        "version": "2026.8.17.1",
+        "imported_from": "/home/jammy/Code/PyAutoLabs/array/PyAutoArray/autoarray/__init__.py",
+        "git": {
+          "path": "/home/jammy/Code/PyAutoLabs/array/PyAutoArray",
+          "commit": "8d0e5bf17e13641f7b9a0652e253b76907c6d36c",
+          "branch": "main",
+          "tracked_changes": false
+        }
+      },
+      "autogalaxy": {
+        "version": "2026.8.17.1",
+        "imported_from": "/home/jammy/Code/PyAutoLabs/galaxy/PyAutoGalaxy/autogalaxy/__init__.py",
+        "git": {
+          "path": "/home/jammy/Code/PyAutoLabs/galaxy/PyAutoGalaxy",
+          "commit": "51a700fd982f41c532ee6b5c3749b2c7dc29ad53",
+          "branch": "main",
+          "tracked_changes": false
+        }
+      },
+      "autolens": {
+        "version": "2026.8.17.1",
+        "imported_from": "/home/jammy/Code/PyAutoLabs/lens/PyAutoLens/autolens/__init__.py",
+        "git": {
+          "path": "/home/jammy/Code/PyAutoLabs/lens/PyAutoLens",
+          "commit": "2265c25c5e1782d173b31597fc3a0060ab97be7a",
+          "branch": "main",
+          "tracked_changes": false
+        }
+      },
+      "autonerves": {
+        "imported_from": "/home/jammy/Code/PyAutoLabs/organs/PyAutoNerves/autonerves/__init__.py",
+        "git": {
+          "path": "/home/jammy/Code/PyAutoLabs/organs/PyAutoNerves",
+          "commit": "3af6de8d6f9262289bd5e9dd2d78e191403332f1",
+          "branch": "main",
+          "tracked_changes": false
+        }
+      }
+    },
+    "workspace": {
+      "path": "/home/jammy/Code/PyAutoLabs/lens/autolens_workspace",
+      "commit": "034728ffe2fef606757c3ba31dc4e249c588e6c3",
+      "branch": "main",
+      "tracked_changes": false
+    }
+  },
+  "warm_solves": [
+    {
+      "source": 0,
+      "repeats": 7,
+      "seconds": [
+        0.021506851000594907,
+        0.021024471000600897,
+        0.02160673699927429,
+        0.02074386799995409,
+        0.01936963400021341,
+        0.018188252999607357,
+        0.018200389000412542
+      ],
+      "median": 0.02074386799995409,
+      "p10": 0.01819553460009047,
+      "p90": 0.02154680540006666
+    },
+    {
+      "source": 1,
+      "repeats": 7,
+      "seconds": [
+        0.018555204000222147,
+        0.019419678000303975,
+        0.018346907999330142,
+        0.019949995999922976,
+        0.019918205000067246,
+        0.01837970100041275,
+        0.018180129999564087
+      ],
+      "median": 0.018555204000222147,
+      "p10": 0.01828019679942372,
+      "p90": 0.019930921400009537
+    }
+  ],
+  "outputs": {
+    "data.fits": {
+      "bytes": 8003520,
+      "sha256": "d45efb02d0f0dd09953255f2fc8f83bce75c3bcd794c894bf6635fee77a5e5ee"
+    },
+    "dataset_point.png": {
+      "bytes": 38471,
+      "sha256": "f59f68a5a780ac0a114b4c36b0508907da2f5474c8e2801b4965874845ac7310"
+    },
+    "galaxies_images.png": {
+      "bytes": 124404,
+      "sha256": "8fa1fe5b261a94bbf33a7157b7ff56fb6db52051a32942f0124f189755db6fff"
+    },
+    "light.csv": {
+      "bytes": 457,
+      "sha256": "266d0da1ac0a7512d55046cf32c9f0d8f506c43133879a4b2322ab53e8b5d217"
+    },
+    "mass.csv": {
+      "bytes": 342,
+      "sha256": "41ed13dec6b3ff3ca20248c96732cf91b9e29b47a8f6c64732e2457018784882"
+    },
+    "noise_map.fits": {
+      "bytes": 8003520,
+      "sha256": "3407a6c51d80ce57f291d49a064afe1272ddf5886db61b53a025cc98e855fd61"
+    },
+    "point.csv": {
+      "bytes": 118,
+      "sha256": "065cd3af894bc222461086ebfdee2c66ac8af3374c06a98f547dc1ec8b1369e4"
+    },
+    "point_dataset_0.json": {
+      "bytes": 1953,
+      "sha256": "9bbabf82991ba95fa6c3ace81cf8a19af80e67dcd1dc2536fb020547db4c8cc8"
+    },
+    "point_dataset_1.json": {
+      "bytes": 1415,
+      "sha256": "28563cbe88bfbb99605333d12f0d2cc3cd098549ed1ebbc77f3a32039fed8292"
+    },
+    "point_datasets.csv": {
+      "bytes": 433,
+      "sha256": "e00505957a77f96ebc5effebfa97386562b26a5693626083e977bcce6f1af4a7"
+    },
+    "psf.fits": {
+      "bytes": 5760,
+      "sha256": "c1a9d88fadc4e7a6551b554ccfe016323c91ba6cb38d28bcdba68b6a10ab8c65"
+    },
+    "scaling_galaxies.csv": {
+      "bytes": 168,
+      "sha256": "04fa76349d43c3d4a2ac3711dc8d23564afbb1cfc24625e1feff2ae899f268d1"
+    },
+    "tracer.json": {
+      "bytes": 28584,
+      "sha256": "049ea89519227624e6c6b2e49281bea0ecb42f4aa0a00c7fbf38421d53d23000"
+    },
+    "tracer.png": {
+      "bytes": 693717,
+      "sha256": "9876e262d1a5ecfafe60122199694af2ecd25772fab5793357b432a3d5052db6"
+    }
+  }
+}

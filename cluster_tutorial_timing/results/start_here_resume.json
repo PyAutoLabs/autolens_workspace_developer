@@ -1,0 +1,837 @@
+{
+  "script": "scripts/cluster/start_here.py",
+  "run": "resume",
+  "copy": "/tmp/claude-1000/-home-jammy-Code-PyAutoLabs/2b6387df-aa9f-4f51-8ab2-53f222a66026/scratchpad/runs/sh_cold/autolens_workspace",
+  "cutout_present_at_start": true,
+  "workspace_copy_seconds": null,
+  "wrapper_install_seconds": 0.9088505190002252,
+  "script_wall_seconds": 1848.1366022770007,
+  "stage_sum_seconds": 1848.1317604080004,
+  "untimed_gap_seconds": 0.004841869000301813,
+  "stages": [
+    {
+      "stage": "colab_setup",
+      "start": 0.004841869000301813,
+      "seconds": 2.078368204999606,
+      "ran": true
+    },
+    {
+      "stage": "imports",
+      "start": 2.0832100739999078,
+      "seconds": 0.2367190840004696,
+      "ran": true
+    },
+    {
+      "stage": "download",
+      "start": 2.3199291580003774,
+      "seconds": 6.169999960548012e-05,
+      "ran": true,
+      "harness_wrapper_install_removed": 0.9088505190002252
+    },
+    {
+      "stage": "image_load",
+      "start": 3.228841377000208,
+      "seconds": 0.6397279550001258,
+      "ran": true
+    },
+    {
+      "stage": "point_dataset_load",
+      "start": 3.868569332000334,
+      "seconds": 0.00039410099998349324,
+      "ran": true
+    },
+    {
+      "stage": "first_data_figure",
+      "start": 3.8689634330003173,
+      "seconds": 0.23646072300016385,
+      "ran": true
+    },
+    {
+      "stage": "dataset_info_and_grid_figures",
+      "start": 4.105424156000481,
+      "seconds": 0.09464347299945075,
+      "ran": true
+    },
+    {
+      "stage": "model_csv_and_galaxy_table_load",
+      "start": 4.200067628999932,
+      "seconds": 0.0015014059999884921,
+      "ran": true
+    },
+    {
+      "stage": "solver_setup",
+      "start": 4.20156903499992,
+      "seconds": 0.0009207040002365829,
+      "ran": true
+    },
+    {
+      "stage": "model_composition",
+      "start": 4.202489739000157,
+      "seconds": 1.3370741399994586,
+      "ran": true
+    },
+    {
+      "stage": "model_figure",
+      "start": 5.5395638789996156,
+      "seconds": 38.52215381300084,
+      "ran": true
+    },
+    {
+      "stage": "analysis_and_factor_graph",
+      "start": 44.06171769200046,
+      "seconds": 0.1659752949999529,
+      "ran": true
+    },
+    {
+      "stage": "search_setup",
+      "start": 44.22769298700041,
+      "seconds": 0.0011677039992719074,
+      "ran": true
+    },
+    {
+      "stage": "fit",
+      "start": 44.22886069099968,
+      "seconds": 1089.0617025379997,
+      "ran": true
+    },
+    {
+      "stage": "result_figures",
+      "start": 1133.2905632289994,
+      "seconds": 714.8460390480013,
+      "ran": true
+    }
+  ],
+  "stage_boundaries": [
+    {
+      "stage": "colab_setup",
+      "line": 1
+    },
+    {
+      "stage": "imports",
+      "line": 101
+    },
+    {
+      "stage": "download",
+      "line": 152
+    },
+    {
+      "stage": "image_load",
+      "line": 166
+    },
+    {
+      "stage": "point_dataset_load",
+      "line": 184
+    },
+    {
+      "stage": "first_data_figure",
+      "line": 186
+    },
+    {
+      "stage": "dataset_info_and_grid_figures",
+      "line": 189
+    },
+    {
+      "stage": "model_csv_and_galaxy_table_load",
+      "line": 212
+    },
+    {
+      "stage": "solver_setup",
+      "line": 261
+    },
+    {
+      "stage": "model_composition",
+      "line": 326
+    },
+    {
+      "stage": "model_figure",
+      "line": 418
+    },
+    {
+      "stage": "analysis_and_factor_graph",
+      "line": 443
+    },
+    {
+      "stage": "search_setup",
+      "line": 493
+    },
+    {
+      "stage": "fit",
+      "line": 520
+    },
+    {
+      "stage": "result_figures",
+      "line": 522
+    }
+  ],
+  "entry_points": {
+    "al.list_from_csv": {
+      "calls": 1,
+      "seconds": 0.00037390099987533176,
+      "each": [
+        {
+          "start": 3.868584331999955,
+          "seconds": 0.00037390099987533176
+        }
+      ]
+    },
+    "plot_image_with_points": {
+      "calls": 17,
+      "seconds": 12.610248540001521,
+      "each": [
+        {
+          "start": 3.8689667329999793,
+          "seconds": 0.23645472299995163
+        },
+        {
+          "start": 46.146059284999865,
+          "seconds": 0.8121373640005913
+        },
+        {
+          "start": 47.084698182000466,
+          "seconds": 0.6427238950000174
+        },
+        {
+          "start": 47.88639459699971,
+          "seconds": 0.6848079520004831
+        },
+        {
+          "start": 48.72708497199983,
+          "seconds": 0.5820029040005466
+        },
+        {
+          "start": 49.43973173999984,
+          "seconds": 0.57272120000016
+        },
+        {
+          "start": 50.13083217900021,
+          "seconds": 0.557980695999504
+        },
+        {
+          "start": 50.83831520300009,
+          "seconds": 0.6203924120000011
+        },
+        {
+          "start": 502.1682843010003,
+          "seconds": 0.5910572060001869
+        },
+        {
+          "start": 571.5498696690001,
+          "seconds": 0.5927599169999667
+        },
+        {
+          "start": 640.024203594,
+          "seconds": 0.695036355999946
+        },
+        {
+          "start": 704.4979345290003,
+          "seconds": 2.3167756229995575
+        },
+        {
+          "start": 762.7548312699992,
+          "seconds": 0.795972456000527
+        },
+        {
+          "start": 828.3647169139995,
+          "seconds": 0.5619199890006712
+        },
+        {
+          "start": 886.4238453080006,
+          "seconds": 0.6106656189986097
+        },
+        {
+          "start": 1022.1471670269993,
+          "seconds": 1.0233236880012555
+        },
+        {
+          "start": 1104.8155262139999,
+          "seconds": 0.7135165399995458
+        }
+      ]
+    },
+    "aplt.plot_grid": {
+      "calls": 7,
+      "seconds": 0.09275586499916244,
+      "each": [
+        {
+          "start": 4.10709196300013,
+          "seconds": 0.013345352000214916
+        },
+        {
+          "start": 4.120474115000434,
+          "seconds": 0.016704265999578638
+        },
+        {
+          "start": 4.137208881000333,
+          "seconds": 0.011562445999516058
+        },
+        {
+          "start": 4.148801627000466,
+          "seconds": 0.01190704700002243
+        },
+        {
+          "start": 4.160741274000429,
+          "seconds": 0.012492148999626806
+        },
+        {
+          "start": 4.173265723999975,
+          "seconds": 0.012967450999894936
+        },
+        {
+          "start": 4.1862822749999395,
+          "seconds": 0.013777154000308656
+        }
+      ]
+    },
+    "al.galaxy_models_from_csv": {
+      "calls": 2,
+      "seconds": 0.0008278039995275321,
+      "each": [
+        {
+          "start": 4.200076729000102,
+          "seconds": 0.00047420200007763924
+        },
+        {
+          "start": 4.2005636310004775,
+          "seconds": 0.0003536019994498929
+        }
+      ]
+    },
+    "al.galaxy_table_from_csv": {
+      "calls": 1,
+      "seconds": 0.0005935019999014912,
+      "each": [
+        {
+          "start": 4.200965232999806,
+          "seconds": 0.0005935019999014912
+        }
+      ]
+    },
+    "CertifiedPointSolver.for_grid": {
+      "calls": 1,
+      "seconds": 7.98009996287874e-05,
+      "each": [
+        {
+          "start": 4.202408338000168,
+          "seconds": 7.98009996287874e-05
+        }
+      ]
+    },
+    "ModelPlotter.figure": {
+      "calls": 1,
+      "seconds": 38.52206821399977,
+      "each": [
+        {
+          "start": 5.539584478000506,
+          "seconds": 38.52206821399977
+        }
+      ]
+    },
+    "FactorGraphModel.visualize_before_fit": {
+      "calls": 1,
+      "seconds": 5.463536553999802,
+      "each": [
+        {
+          "start": 45.99517996099985,
+          "seconds": 5.463536553999802
+        }
+      ]
+    },
+    "Nautilus.pre_fit_output": {
+      "calls": 1,
+      "seconds": 6.447937214999911,
+      "each": [
+        {
+          "start": 45.010872500000005,
+          "seconds": 6.447937214999911
+        }
+      ]
+    },
+    "LensCalc.hessian_from": {
+      "calls": 46,
+      "seconds": 1101.850162550999,
+      "each": [
+        {
+          "start": 57.29234929100039,
+          "seconds": 11.078118714000084
+        },
+        {
+          "start": 71.66938115799985,
+          "seconds": 12.711828078000508
+        },
+        {
+          "start": 87.24117154800024,
+          "seconds": 11.213395017000039
+        },
+        {
+          "start": 101.35409016100039,
+          "seconds": 11.024725393999688
+        },
+        {
+          "start": 115.32027084000038,
+          "seconds": 11.669096024999817
+        },
+        {
+          "start": 129.84989748800035,
+          "seconds": 11.795602101999975
+        },
+        {
+          "start": 145.26243301900013,
+          "seconds": 13.978174136000234
+        },
+        {
+          "start": 171.53793016600048,
+          "seconds": 14.214931433999482
+        },
+        {
+          "start": 188.79647866100004,
+          "seconds": 11.461003592000452
+        },
+        {
+          "start": 203.7808057049997,
+          "seconds": 13.630746352000642
+        },
+        {
+          "start": 220.6652253000002,
+          "seconds": 13.279078484999445
+        },
+        {
+          "start": 237.16933708800025,
+          "seconds": 11.43083640399982
+        },
+        {
+          "start": 251.35588186099994,
+          "seconds": 10.63856535099967
+        },
+        {
+          "start": 265.589257222,
+          "seconds": 11.039038488000187
+        },
+        {
+          "start": 479.2702726590005,
+          "seconds": 16.061839746999794
+        },
+        {
+          "start": 502.85910441800024,
+          "seconds": 9.474211365999508
+        },
+        {
+          "start": 550.9406922179996,
+          "seconds": 14.09978720000072
+        },
+        {
+          "start": 572.258150869,
+          "seconds": 9.931798350999998
+        },
+        {
+          "start": 623.0800690189999,
+          "seconds": 10.396587510000245
+        },
+        {
+          "start": 640.8683004189998,
+          "seconds": 11.535514179000529
+        },
+        {
+          "start": 691.8455354870002,
+          "seconds": 7.954018937999535
+        },
+        {
+          "start": 706.905681968,
+          "seconds": 8.724142183000367
+        },
+        {
+          "start": 749.1777510460006,
+          "seconds": 8.821456007999586
+        },
+        {
+          "start": 763.6778661639992,
+          "seconds": 8.345280979001473
+        },
+        {
+          "start": 812.7265236659996,
+          "seconds": 10.243498601999818
+        },
+        {
+          "start": 829.0222463870005,
+          "seconds": 9.07282400999975
+        },
+        {
+          "start": 873.5268970970001,
+          "seconds": 8.209276321000289
+        },
+        {
+          "start": 887.1429678609993,
+          "seconds": 9.917298863001633
+        },
+        {
+          "start": 936.0717003950003,
+          "seconds": 10.501497160999861
+        },
+        {
+          "start": 947.2293965660001,
+          "seconds": 10.489490723999552
+        },
+        {
+          "start": 958.3136049880004,
+          "seconds": 9.809076845998788
+        },
+        {
+          "start": 968.7623297349992,
+          "seconds": 9.798543476001214
+        },
+        {
+          "start": 979.2013784290002,
+          "seconds": 10.225838391999787
+        },
+        {
+          "start": 990.0218037320001,
+          "seconds": 9.78195806199983
+        },
+        {
+          "start": 1000.4185762120005,
+          "seconds": 9.873914081999828
+        },
+        {
+          "start": 1023.240395111,
+          "seconds": 12.162324361999708
+        },
+        {
+          "start": 1035.4626350000008,
+          "seconds": 11.258977796998806
+        },
+        {
+          "start": 1046.772870969001,
+          "seconds": 10.728366519999327
+        },
+        {
+          "start": 1057.5489874900004,
+          "seconds": 10.222114611999132
+        },
+        {
+          "start": 1067.8166296949994,
+          "seconds": 10.297577433000697
+        },
+        {
+          "start": 1078.1568993440005,
+          "seconds": 9.64907830499942
+        },
+        {
+          "start": 1087.848393966001,
+          "seconds": 9.754824705998544
+        },
+        {
+          "start": 1137.4596285859998,
+          "seconds": 166.29158472900053
+        },
+        {
+          "start": 1303.7543730139996,
+          "seconds": 132.67718117200093
+        },
+        {
+          "start": 1436.544264184001,
+          "seconds": 166.07500206199984
+        },
+        {
+          "start": 1602.6224712480007,
+          "seconds": 180.30013828099982
+        }
+      ]
+    },
+    "path_write_bytes": {
+      "calls": 1,
+      "seconds": 0.0034342970002398943,
+      "each": [
+        {
+          "start": 463.3028263469996,
+          "seconds": 0.0034342970002398943
+        }
+      ]
+    },
+    "Nautilus._fit": {
+      "calls": 1,
+      "seconds": 300.0266640380005,
+      "each": [
+        {
+          "start": 166.61459330599973,
+          "seconds": 300.0266640380005
+        }
+      ]
+    },
+    "FactorGraphModel.visualize": {
+      "calls": 1,
+      "seconds": 456.7515991580003,
+      "each": [
+        {
+          "start": 479.2547395299998,
+          "seconds": 456.7515991580003
+        }
+      ]
+    },
+    "FactorGraphModel.visualize_combined": {
+      "calls": 1,
+      "seconds": 169.5234129649998,
+      "each": [
+        {
+          "start": 936.0063487880007,
+          "seconds": 169.5234129649998
+        }
+      ]
+    },
+    "Nautilus.plot_results": {
+      "calls": 1,
+      "seconds": 10.191521808999823,
+      "each": [
+        {
+          "start": 1105.5299221520008,
+          "seconds": 10.191521808999823
+        }
+      ]
+    },
+    "Nautilus.plot_latent_results": {
+      "calls": 1,
+      "seconds": 6.290000055741984e-05,
+      "each": [
+        {
+          "start": 1115.7214510610002,
+          "seconds": 6.290000055741984e-05
+        }
+      ]
+    },
+    "Nautilus.perform_update": {
+      "calls": 1,
+      "seconds": 652.6671107559996,
+      "each": [
+        {
+          "start": 466.641294344,
+          "seconds": 652.6671107559996
+        }
+      ]
+    },
+    "AnalysisPoint.make_result": {
+      "calls": 7,
+      "seconds": 9.659999886935111e-05,
+      "each": [
+        {
+          "start": 1129.2959532279992,
+          "seconds": 3.1000001399661414e-05
+        },
+        {
+          "start": 1129.6504299760009,
+          "seconds": 1.1899999663000926e-05
+        },
+        {
+          "start": 1129.9918789230005,
+          "seconds": 1.0599998859106563e-05
+        },
+        {
+          "start": 1130.3472412740002,
+          "seconds": 9.999999747378752e-06
+        },
+        {
+          "start": 1130.7017807250004,
+          "seconds": 1.2099999366910197e-05
+        },
+        {
+          "start": 1131.0806354799997,
+          "seconds": 1.049999991664663e-05
+        },
+        {
+          "start": 1131.4335733340004,
+          "seconds": 1.049999991664663e-05
+        }
+      ]
+    },
+    "AnalysisPoint.save_results": {
+      "calls": 7,
+      "seconds": 6.099999154685065e-06,
+      "each": [
+        {
+          "start": 1131.4337123340001,
+          "seconds": 2.2999993234407157e-06
+        },
+        {
+          "start": 1131.4337312340003,
+          "seconds": 1.0000003385357559e-06
+        },
+        {
+          "start": 1131.4337408340007,
+          "seconds": 5.999991117278114e-07
+        },
+        {
+          "start": 1131.4337478339994,
+          "seconds": 1.0000003385357559e-06
+        },
+        {
+          "start": 1131.433754134,
+          "seconds": 3.9999940781854093e-07
+        },
+        {
+          "start": 1131.4337624339996,
+          "seconds": 4.000012268079445e-07
+        },
+        {
+          "start": 1131.4337678340007,
+          "seconds": 3.9999940781854093e-07
+        }
+      ]
+    },
+    "Nautilus._complete_fit": {
+      "calls": 1,
+      "seconds": 0.013442601999486214,
+      "each": [
+        {
+          "start": 1131.467307639,
+          "seconds": 0.013442601999486214
+        }
+      ]
+    },
+    "Nautilus.finalize_result": {
+      "calls": 1,
+      "seconds": 12.17231234099927,
+      "each": [
+        {
+          "start": 1119.3084401000006,
+          "seconds": 12.17231234099927
+        }
+      ]
+    },
+    "Nautilus.post_fit_output": {
+      "calls": 1,
+      "seconds": 0.15334642299967527,
+      "each": [
+        {
+          "start": 1131.4808117410003,
+          "seconds": 0.15334642299967527
+        }
+      ]
+    },
+    "Nautilus.fit": {
+      "calls": 1,
+      "seconds": 1089.0615260370005,
+      "each": [
+        {
+          "start": 44.22903189200042,
+          "seconds": 1089.0615260370005
+        }
+      ]
+    }
+  },
+  "fit": {
+    "status": "complete",
+    "cap_seconds": 1800.0,
+    "wall_seconds": 1089.0615260370005,
+    "nautilus_log": {
+      "batches": [],
+      "bounds": [],
+      "runs": [
+        {
+          "t": 466.6400949449999,
+          "n_like": 7800,
+          "n_eff": 1647.7554242756148,
+          "log_z": -1025.39874692076,
+          "log_v_live": -31.581300902518137,
+          "n_bounds": 39,
+          "explored": true,
+          "t0": 466.63623354799984,
+          "converged": true
+        }
+      ]
+    }
+  },
+  "error": null,
+  "environment": {
+    "python": "3.13.13",
+    "jax": "0.12.0.1",
+    "jaxlib": "0.12.0.1",
+    "numpy": "2.5.4",
+    "nautilus": "1.0.5",
+    "jax_backend": "cpu",
+    "jax_devices": [
+      "cpu:0"
+    ],
+    "jax_enable_x64": true,
+    "jax_compilation_cache_dir": "/home/jammy/.cache/pyauto_jax",
+    "cpu_model": "Intel(R) Core(TM) i9-10885H CPU @ 2.40GHz",
+    "cpu_count": 12,
+    "cpu_affinity": 12,
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "env": {
+      "NUMBA_CACHE_DIR": "/tmp/numba_cache",
+      "PYAUTO_HANDS": "/home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoHands",
+      "OPENBLAS_NUM_THREADS": "1",
+      "JAX_PLATFORM_NAME": "cpu",
+      "PYAUTO_MIND": "/home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoMind",
+      "PYAUTO_BRAIN": "/home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoBrain",
+      "JAX_PLATFORMS": "cpu",
+      "XLA_FLAGS": "--xla_disable_hlo_passes=constant_folding --xla_gpu_autotune_level=0 --xla_gpu_enable_triton_gemm=false",
+      "PYAUTO_TASK": "cluster-tutorial-timing",
+      "MPLCONFIGDIR": "/tmp/matplotlib",
+      "PYAUTO_HEART": "/home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoHeart",
+      "MPLBACKEND": "Agg",
+      "PYAUTO_ROOT": "/home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing",
+      "OMP_NUM_THREADS": "1",
+      "JAX_ENABLE_X64": "True",
+      "MKL_NUM_THREADS": "1",
+      "JAX_COMPILATION_CACHE_DIR": "/home/jammy/.cache/pyauto_jax",
+      "JAX_PERSISTENT_CACHE_MIN_COMPILE_TIME_SECS": "1"
+    },
+    "libraries": {
+      "autofit": {
+        "version": "2026.8.17.1",
+        "imported_from": "/home/jammy/Code/PyAutoLabs/fit/PyAutoFit/autofit/__init__.py",
+        "git": {
+          "path": "/home/jammy/Code/PyAutoLabs/fit/PyAutoFit",
+          "commit": "0c52ec05202c7e2063caf8c6aab367d2b07f0f66",
+          "branch": "main",
+          "tracked_changes": false
+        }
+      },
+      "autoarray": {
+        "version": "2026.8.17.1",
+        "imported_from": "/home/jammy/Code/PyAutoLabs/array/PyAutoArray/autoarray/__init__.py",
+        "git": {
+          "path": "/home/jammy/Code/PyAutoLabs/array/PyAutoArray",
+          "commit": "8d0e5bf17e13641f7b9a0652e253b76907c6d36c",
+          "branch": "main",
+          "tracked_changes": false
+        }
+      },
+      "autogalaxy": {
+        "version": "2026.8.17.1",
+        "imported_from": "/home/jammy/Code/PyAutoLabs/galaxy/PyAutoGalaxy/autogalaxy/__init__.py",
+        "git": {
+          "path": "/home/jammy/Code/PyAutoLabs/galaxy/PyAutoGalaxy",
+          "commit": "51a700fd982f41c532ee6b5c3749b2c7dc29ad53",
+          "branch": "main",
+          "tracked_changes": false
+        }
+      },
+      "autolens": {
+        "version": "2026.8.17.1",
+        "imported_from": "/home/jammy/Code/PyAutoLabs/lens/PyAutoLens/autolens/__init__.py",
+        "git": {
+          "path": "/home/jammy/Code/PyAutoLabs/lens/PyAutoLens",
+          "commit": "2265c25c5e1782d173b31597fc3a0060ab97be7a",
+          "branch": "main",
+          "tracked_changes": false
+        }
+      },
+      "autonerves": {
+        "imported_from": "/home/jammy/Code/PyAutoLabs/organs/PyAutoNerves/autonerves/__init__.py",
+        "git": {
+          "path": "/home/jammy/Code/PyAutoLabs/organs/PyAutoNerves",
+          "commit": "3af6de8d6f9262289bd5e9dd2d78e191403332f1",
+          "branch": "main",
+          "tracked_changes": false
+        }
+      }
+    },
+    "workspace": {
+      "path": "/home/jammy/Code/PyAutoLabs/lens/autolens_workspace",
+      "commit": "034728ffe2fef606757c3ba31dc4e249c588e6c3",
+      "branch": "main",
+      "tracked_changes": false
+    }
+  },
+  "run_stopped_at_cap": true,
+  "note": "Resumed in the cold run's copy from its converged Nautilus checkpoint (sampler converged at n_like 7800 in the cold run). search.fit completed (the sampler did no new likelihood calls). The 1800 s watchdog runs from the fit's start, so it stopped the run 715 s into result_figures, during the first of seven aplt.subplot_tracer calls."
+}

@@ -1,0 +1,71 @@
+cProfile of stage 'fit' of start_here.py (stopped at the 600.0 s cap; 601.9 s profiled)
+
+== top 25 by cumulative time ==
+         498337529 function calls (480985029 primitive calls) in 601.509 seconds
+
+   Ordered by: cumulative time
+   List reduced from 12178 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000  587.040  587.040 /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoFit/autofit/non_linear/search/runtime.py:219(decorated)
+        1    0.000    0.000  587.037  587.037 /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoFit/autofit/non_linear/search/abstract_search.py:395(start_resume_fit)
+     22/5    0.000    0.000  587.028  117.406 /usr/lib/python3.13/threading.py:641(wait)
+     22/5    0.471    0.021  587.028  117.406 /usr/lib/python3.13/threading.py:327(wait)
+   101/25    2.615    0.026  587.028   23.481 {method 'acquire' of '_thread.lock' objects}
+      2/1    0.000    0.000  587.028  587.028 /usr/lib/python3.13/threading.py:1001(_bootstrap)
+640121/383    1.190    0.000  547.706    1.430 /home/jammy/venv/PyAuto313/lib/python3.13/site-packages/jax/_src/traceback_util.py:190(reraise_with_filtered_traceback)
+     35/4    0.002    0.000  472.501  118.125 /home/jammy/venv/PyAuto313/lib/python3.13/site-packages/jax/_src/api.py:1191(vmap_f)
+   1749/4    0.004    0.000  472.498  118.125 /home/jammy/venv/PyAuto313/lib/python3.13/site-packages/jax/_src/linear_util.py:210(call_wrapped)
+     35/4    0.001    0.000  472.498  118.125 /home/jammy/venv/PyAuto313/lib/python3.13/site-packages/jax/_src/interpreters/batching.py:324(_batch_outer)
+     35/4    0.001    0.000  472.498  118.125 /home/jammy/venv/PyAuto313/lib/python3.13/site-packages/jax/_src/interpreters/batching.py:332(_batch_inner)
+     35/4    0.005    0.000  472.496  118.124 /home/jammy/venv/PyAuto313/lib/python3.13/site-packages/jax/_src/interpreters/batching.py:118(flatten_fun_for_vmap)
+639593/4742   11.458    0.000  471.630    0.099 /home/jammy/venv/PyAuto313/lib/python3.13/site-packages/jax/_src/pjit.py:635(_infer_params)
+   504/67    0.037    0.000  471.420    7.036 /home/jammy/venv/PyAuto313/lib/python3.13/site-packages/jax/_src/interpreters/partial_eval.py:2129(trace_to_jaxpr_nocache)
+   445/61    0.049    0.000  471.416    7.728 /home/jammy/venv/PyAuto313/lib/python3.13/site-packages/jax/_src/pjit.py:491(_trace_for_jit)
+        2    0.000    0.000  465.569  232.785 /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoFit/autofit/non_linear/fitness.py:475(call)
+639589/321986    4.195    0.000  455.902    0.001 /home/jammy/venv/PyAuto313/lib/python3.13/site-packages/jax/_src/pjit.py:263(cache_miss)
+       15    0.000    0.000  452.958   30.197 /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoLens/autolens/point/fit/positions/source/separations.py:280(chi_squared)
+       15    0.000    0.000  452.954   30.197 /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoLens/autolens/point/fit/positions/source/separations.py:265(chi_squared_map)
+    85/57    0.000    0.000  452.873    7.945 /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoLens/autolens/point/fit/abstract.py:120(_memoised)
+ 16545/29    0.069    0.000  451.740   15.577 /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoArray/autoarray/structures/decorators/to_vector_yx.py:44(wrapper)
+ 40906/29    0.118    0.000  451.739   15.577 /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoArray/autoarray/structures/decorators/abstract.py:95(result)
+ 40906/29    0.144    0.000  451.738   15.577 /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoArray/autoarray/structures/decorators/abstract.py:91(evaluate_func)
+       29    0.000    0.000  451.737   15.577 /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoLens/autolens/lens/tracer.py:1083(deflections_between_planes_from)
+ 24361/29    0.093    0.000  451.706   15.576 /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoArray/autoarray/structures/decorators/to_grid.py:62(wrapper)
+
+
+
+== top 15 by own time ==
+         498337529 function calls (480985029 primitive calls) in 601.509 seconds
+
+   Ordered by: internal time
+   List reduced from 12178 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+    297/2   37.523    0.126    0.543    0.271 {built-in method time.sleep}
+2331806/997286   28.035    0.000  310.326    0.000 /home/jammy/venv/PyAuto313/lib/python3.13/site-packages/jax/_src/interpreters/batching.py:253(process_primitive)
+3587870/1010298   25.977    0.000  374.235    0.000 /home/jammy/venv/PyAuto313/lib/python3.13/site-packages/jax/_src/core.py:687(bind)
+  3410839   20.215    0.000   24.388    0.000 /home/jammy/venv/PyAuto313/lib/python3.13/site-packages/jax/_src/source_info_util.py:210(current)
+63931481/62304546   16.879    0.000   19.200    0.000 {built-in method builtins.isinstance}
+1455583/639310   14.846    0.000  189.699    0.000 /home/jammy/venv/PyAuto313/lib/python3.13/site-packages/jax/_src/pjit.py:1439(_pjit_batcher)
+ 12854055   14.496    0.000   21.157    0.000 /home/jammy/venv/PyAuto313/lib/python3.13/site-packages/jax/_src/core.py:2005(typeof)
+9991128/9989922   13.743    0.000   45.003    0.000 {jaxlib.utils.safe_map}
+3933016/926936   12.593    0.000  355.084    0.000 /home/jammy/venv/PyAuto313/lib/python3.13/site-packages/jax/_src/core.py:736(bind_with_trace)
+639593/4742   11.458    0.000  471.630    0.099 /home/jammy/venv/PyAuto313/lib/python3.13/site-packages/jax/_src/pjit.py:635(_infer_params)
+   562912   10.670    0.000   40.964    0.000 /home/jammy/venv/PyAuto313/lib/python3.13/site-packages/jax/_src/interpreters/partial_eval.py:2304(inline_jaxpr_into_trace)
+10243678/10242344    9.347    0.000   15.070    0.000 {built-in method builtins.all}
+   430440    8.901    0.000   18.659    0.000 /home/jammy/venv/PyAuto313/lib/python3.13/site-packages/jax/_src/interpreters/partial_eval.py:1829(default_process_primitive)
+   993352    8.231    0.000  101.541    0.000 /home/jammy/venv/PyAuto313/lib/python3.13/site-packages/jax/_src/interpreters/partial_eval.py:1815(process_primitive)
+ 12209778    8.210    0.000    8.210    0.000 /home/jammy/venv/PyAuto313/lib/python3.13/site-packages/jax/_src/core.py:1458(set_trace)
+
+
+
+== callers of 'hessian_from' ==
+   Ordered by: cumulative time
+   List reduced from 12178 to 1 due to restriction <'hessian_from'>
+
+Function                                                                                                               was called by...
+                                                                                                                           ncalls  tottime  cumtime
+/home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoGalaxy/autogalaxy/operate/lens_calc.py:393(hessian_from)  <-      15    0.000  362.043  /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoGalaxy/autogalaxy/operate/lens_calc.py:644(jacobian_from)
+
+
