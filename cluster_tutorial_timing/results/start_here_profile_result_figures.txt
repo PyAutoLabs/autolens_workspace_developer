@@ -1,0 +1,75 @@
+cProfile of stage 'result_figures' of start_here.py (stopped at the 420.0 s cap; 421.7 s profiled)
+
+== top 25 by cumulative time ==
+         7120115 function calls (6716726 primitive calls) in 421.604 seconds
+
+   Ordered by: cumulative time
+   List reduced from 3248 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      2/1    0.000    0.000  420.993  420.993 /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/autolens_workspace_developer/cluster_tutorial_timing/time_cluster_scripts.py:197(wrapper)
+        1    0.000    0.000  420.993  420.993 /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoLens/autolens/lens/plot/tracer_plots.py:133(subplot_tracer)
+ 81342/84    0.254    0.000  418.794    4.986 /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoArray/autoarray/structures/decorators/abstract.py:95(result)
+ 81342/84    0.352    0.000  418.792    4.986 /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoArray/autoarray/structures/decorators/abstract.py:91(evaluate_func)
+ 48387/84    0.183    0.000  418.530    4.982 /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoArray/autoarray/structures/decorators/to_grid.py:62(wrapper)
+       84    0.011    0.000  418.238    4.979 /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoLens/autolens/lens/tracer.py:585(traced_grid_2d_list_from)
+32956/479    0.151    0.000  418.113    0.873 /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoArray/autoarray/structures/decorators/to_vector_yx.py:44(wrapper)
+        1    0.000    0.000  416.907  416.907 /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoLens/autolens/lens/plot/critical_curves.py:18(_compute_critical_curve_lines)
+        1    0.000    0.000  416.907  416.907 /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoGalaxy/autogalaxy/util/plot_utils.py:496(_critical_curves_from)
+      3/2    0.000    0.000  416.907  208.454 /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoGalaxy/autogalaxy/operate/lens_calc.py:90(wrapper)
+        3    0.000    0.000  415.695  138.565 /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoGalaxy/autogalaxy/operate/lens_calc.py:393(hessian_from)
+        3    0.509    0.170  415.695  138.565 /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoGalaxy/autogalaxy/operate/lens_calc.py:452(_hessian_via_richardson)
+       21    0.200    0.010  415.102   19.767 /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoGalaxy/autogalaxy/operate/lens_calc.py:614(_hessian_via_finite_difference)
+       83    0.000    0.000  414.709    4.996 /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoLens/autolens/lens/tracer.py:1016(deflections_yx_2d_from)
+       83    0.000    0.000  414.600    4.995 /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoLens/autolens/lens/tracer.py:1083(deflections_between_planes_from)
+17037/936    1.782    0.000  414.057    0.442 {built-in method builtins.sum}
+       85    3.614    0.043  405.154    4.767 /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoLens/autolens/lens/tracer_util.py:187(traced_grid_2d_list_from)
+        1    0.000    0.000  389.441  389.441 /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoGalaxy/autogalaxy/operate/lens_calc.py:1062(tangential_critical_curve_list_from)
+        1    0.000    0.000  389.355  389.355 /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoGalaxy/autogalaxy/operate/lens_calc.py:292(tangential_eigen_value_from)
+    17277    0.073    0.000  355.193    0.021 /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoLens/autolens/lens/tracer_util.py:276(<genexpr>)
+    16689    0.096    0.000  354.295    0.021 /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoGalaxy/autogalaxy/galaxy/mass_aggregate.py:60(deflections_yx_2d_from)
+    16101    0.061    0.000  353.830    0.022 /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoGalaxy/autogalaxy/profiles/mass/abstract/profile_sum.py:16(deflections_yx_2d_sum_from)
+    16101    0.050    0.000  302.766    0.019 /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoGalaxy/autogalaxy/profiles/mass/abstract/profile_sum.py:24(<lambda>)
+    16101    0.244    0.000  302.716    0.019 /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoGalaxy/autogalaxy/profiles/mass/abstract/deflections_memo.py:620(deflections_yx_2d_from)
+    16101    0.029    0.000  290.218    0.018 /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoGalaxy/autogalaxy/profiles/mass/abstract/deflections_memo.py:646(direct)
+
+
+
+== top 15 by own time ==
+         7120115 function calls (6716726 primitive calls) in 421.604 seconds
+
+   Ordered by: internal time
+   List reduced from 3248 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+    16015  143.787    0.009  157.715    0.010 /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoGalaxy/autogalaxy/profiles/mass/total/dual_pseudo_isothermal_mass.py:1147(deflections_yx_2d_from)
+    16015   64.601    0.004   74.021    0.005 /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoArray/autoarray/geometry/geometry_util.py:540(transform_grid_2d_from_reference_frame)
+    32890   48.827    0.001   48.827    0.001 {method 'copy' of 'numpy.ndarray' objects}
+    16101   47.209    0.003   47.311    0.003 /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoGalaxy/autogalaxy/profiles/geometry_profiles.py:269(transformed_to_reference_frame_grid_from)
+    16099   43.277    0.003   43.277    0.003 /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoArray/autoarray/abstract_ndarray.py:323(__add__)
+    32030   22.790    0.001   23.125    0.001 /home/jammy/venv/PyAuto313/lib/python3.13/site-packages/numpy/_core/shape_base.py:218(vstack)
+    16689   15.419    0.001   15.419    0.001 /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoArray/autoarray/abstract_ndarray.py:328(__radd__)
+    33061    8.838    0.000    8.838    0.000 {built-in method numpy.array}
+       85    3.614    0.043  405.154    4.767 /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoLens/autolens/lens/tracer_util.py:187(traced_grid_2d_list_from)
+      210    2.247    0.011   15.671    0.075 {built-in method time.sleep}
+       85    1.876    0.022    3.207    0.038 /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoGalaxy/autogalaxy/profiles/mass/dark/abstract.py:55(coord_func_f_from)
+       85    1.786    0.021    4.785    0.056 /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoGalaxy/autogalaxy/profiles/mass/dark/abstract.py:101(nfw_h_over_x_from)
+17037/936    1.782    0.000  414.057    0.442 {built-in method builtins.sum}
+      425    1.275    0.003    1.275    0.003 {method 'update' of '_hashlib.HASH' objects}
+       85    1.183    0.014    1.183    0.014 /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoGalaxy/autogalaxy/profiles/mass/dark/abstract.py:32(coord_func_g_series_from)
+
+
+
+== callers of 'hessian_from|grid_scaled_2d_for_marching_squares_from' ==
+   Ordered by: cumulative time
+   List reduced from 3248 to 3 due to restriction <'hessian_from|grid_scaled_2d_for_marching_squares_from'>
+
+Function                                                                                                                                  was called by...
+                                                                                                                                              ncalls  tottime  cumtime
+/home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoGalaxy/autogalaxy/operate/lens_calc.py:393(hessian_from)                     <-       2    0.000  260.706  /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoGalaxy/autogalaxy/operate/lens_calc.py:683(convergence_2d_via_hessian_from)
+                                                                                                                                                   1    0.000  154.989  /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoGalaxy/autogalaxy/operate/lens_calc.py:715(shear_yx_2d_via_hessian_from)
+/home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoGalaxy/autogalaxy/operate/lens_calc.py:683(convergence_2d_via_hessian_from)  <-       1    0.002  234.350  /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoGalaxy/autogalaxy/operate/lens_calc.py:292(tangential_eigen_value_from)
+                                                                                                                                                   1    0.000   26.358  /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoGalaxy/autogalaxy/operate/lens_calc.py:318(radial_eigen_value_from)
+/home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoGalaxy/autogalaxy/operate/lens_calc.py:715(shear_yx_2d_via_hessian_from)     <-       1    0.002  154.994  /home/jammy/Code/PyAutoLabs-wt/cluster-tutorial-timing/PyAutoGalaxy/autogalaxy/operate/lens_calc.py:292(tangential_eigen_value_from)
+
+
