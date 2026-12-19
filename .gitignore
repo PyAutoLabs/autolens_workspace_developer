@@ -31,3 +31,7 @@ dataset/datacube/sim_*/
 
 # Auto-simulated by plotting_alignment/simulator.py — regenerate, don't commit.
 dataset/imaging/plotting_alignment/
+
+# PyAutoLens II observational inputs and run products (provenance stays in scripts).
+dataset/paper_ii/
+output/paper_ii/

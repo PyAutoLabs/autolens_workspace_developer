@@ -1,0 +1,14 @@
+{
+  "reviewed": {},
+  "gradient_check_passed": false,
+  "prepared_directory": "dataset/paper_ii/spt0418/prepared",
+  "run_tag": "replace-with-data-and-config-revision",
+  "lens_redshift": null,
+  "source_redshift": null,
+  "pixel_scale_arcsec": null,
+  "mask_radius_arcsec": null,
+  "alma_shape": null,
+  "alma_pixel_scale_arcsec": null,
+  "source_intensity_prior": {"jwst": null, "alma": null},
+  "lens_intensity_prior": null
+}
