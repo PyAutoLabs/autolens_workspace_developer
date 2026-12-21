@@ -692,7 +692,22 @@ regularization_matrix = jnp.array(inversion.regularization_matrix)
 # both log-det terms on the *reduced* matrices — the mapper block alone. Mirror
 # that here, or the evidence is not the quantity `figure_of_merit` reports.
 curvature_reg_reduced = jnp.array(inversion.curvature_reg_matrix_reduced)
-regularization_reduced = jnp.array(inversion.regularization_matrix_reduced)
+
+# log det H is a pseudo-determinant since PyAutoArray#682. Constant
+# regularization has an exact constant null mode, held up only by a ~1e-8
+# diagonal jitter, so `Inversion.log_det_regularization_matrix_term` "grounds"
+# each such block: it deletes one pixel's row and column and adds log(P_b), the
+# log of the block size. Taking slogdet of the jittered matrix instead differs
+# by 18.42 in log det H, i.e. 9.21 in the evidence, at this fiducial. Mirror
+# the grounding with the inversion's own block bookkeeping, so the evidence
+# below is the quantity `figure_of_merit` reports.
+_grounded_indexes, log_det_regularization_offset = (
+    inversion._intrinsic_regularization_blocks
+)
+_regularization_reduced_np = np.asarray(inversion.regularization_matrix_reduced)
+_keep = np.setdiff1d(np.arange(_regularization_reduced_np.shape[0]), _grounded_indexes)
+regularization_reduced = jnp.array(_regularization_reduced_np[_keep][:, _keep])
+log_det_regularization_offset = float(log_det_regularization_offset)
 
 print(f"  regularization_matrix shape (inversion): {regularization_matrix.shape}")
 print(f"  reduced (log-det) matrix shape:          {curvature_reg_reduced.shape}")
@@ -748,6 +763,7 @@ def compute_log_evidence(
     regularization_matrix,
     curvature_reg_matrix_reduced,
     regularization_matrix_reduced,
+    log_det_regularization_offset,
 ):
     """Compute the full log evidence including all five terms:
 
@@ -757,6 +773,10 @@ def compute_log_evidence(
     linear MGE lens light); the two log-determinant terms span the reduced
     (mapper-only) block, because unregularized linear objects make the full H
     singular. This is the decomposition `FitDataset.log_evidence` uses.
+
+    `regularization_matrix_reduced` is the grounded matrix and
+    `log_det_regularization_offset` the summed log(P_b) of its grounded blocks
+    (PyAutoArray#682), so log det H is the pseudo-determinant the library uses.
     """
     # Map reconstruction to image
     mapped_recon = al.util.inversion.mapped_reconstructed_data_via_mapping_matrix_from(
@@ -780,6 +800,7 @@ def compute_log_evidence(
     # Log determinant terms (reduced block — see docstring)
     sign_cr, log_det_curvature_reg = jnp.linalg.slogdet(curvature_reg_matrix_reduced)
     sign_r, log_det_regularization = jnp.linalg.slogdet(regularization_matrix_reduced)
+    log_det_regularization = log_det_regularization + log_det_regularization_offset
 
     # Noise normalization
     noise_normalization = jnp.sum(jnp.log(2 * jnp.pi * noise_map**2))
@@ -828,6 +849,7 @@ with timer.section("log_evidence_eager"):
         reg_jnp,
         curvature_reg_reduced,
         regularization_reduced,
+        log_det_regularization_offset,
     )
     block(log_evidence)
 
@@ -842,6 +864,7 @@ _, log_evidence = jit_profile(
     reg_jnp,
     curvature_reg_reduced,
     regularization_reduced,
+    log_det_regularization_offset,
 )
 likelihood_steps.append(("Mapped recon + log evidence", timer.records[-1][1] / 10))
 
@@ -859,6 +882,7 @@ log_evidence_check = compute_log_evidence(
     reg_jnp,
     curvature_reg_reduced,
     regularization_reduced,
+    log_det_regularization_offset,
 )
 print(f"  log_evidence (inv matrices) = {log_evidence_check}")
 print(f"  log_evidence (reference)    = {log_evidence_ref}")
@@ -1141,6 +1165,20 @@ print(f"  Bar chart saved to:    {chart_path}")
 #               the bracketing cell collapsed wherever the index coordinate was
 #               exactly integral. A real behaviour change — the reconstruction
 #               moves, to a better fit                        -> 26927.750842071207
+#   2026-11-09  PyAutoArray a589c35b (#682) made log det H a pseudo-determinant
+#               (each block with a constant null mode is grounded, so the log
+#               of its ~1e-8 diagonal jitter drops out)       -> +9.21
+#   2026-12-21  PyAutoArray e59eac6d (#756) zeroes the adaptive meshes' true
+#               guard ring (rows 0-1, columns 0 and n-1) instead of the
+#               symmetric edge ring, so the live bottom row is fitted
+#                                                             -> 26975.001466643356
+#
+# Measured on one host and one library set on 2026-12-21: main with #682
+# reverted in-process gives 26965.791113527335, and PyAutoArray at #756's
+# parent gives 26936.94921094137 (26927.738857817352 with #682 reverted too, the
+# 2026-08-26 pin to 4e-7 relative). So the move since 2026-08-26 is #682
+# (+9.21) and #756 (+38.05), and nothing else. The lp bins change of
+# 2026-09-08 (autolens_profiling#235) left this fiducial within rtol.
 #
 # So the 1.0e-2 gap between the first two numbers is one identifiable transform
 # swap under an unchanged class name, and the 8.8e-2 jump to the last is one
@@ -1175,18 +1213,19 @@ print(f"  Bar chart saved to:    {chart_path}")
 # If you switch the mesh above to RectangularRTUAdaptDensity, the expected value
 # becomes 26903.317185248623 (kernel-CDF, measured 2026-08-26 with #490; it was
 # 25004.71903495436 before that fix).
-# lp bins [4,2,2] since 2026-09-08 (autolens_profiling#235); expected value not re-measured
 EXPECTED_LOG_EVIDENCE_HST = (
-    26927.750842071207  # 35x35 = 1225 source pixels, MGE-60 lens light
+    26975.001466643356  # 35x35 = 1225 source pixels, MGE-60 lens light
 )
 
 # The step-by-step path re-solves the reconstruction itself and is asserted
 # separately — see the note above `compute_log_evidence`. The fnnls active set it
 # lands on differs slightly from the fitted one, which moves the evidence by
 # ~1.5e-3 relative. That is a property of the non-negative solve, not a bug, so
-# it gets its own (looser) pin rather than being silently printed.
-# lp bins [4,2,2] since 2026-09-08 (autolens_profiling#235); expected value not re-measured
-EXPECTED_LOG_EVIDENCE_HST_STEP_BY_STEP = 26965.86747641576
+# it gets its own (looser) pin rather than being silently printed. The re-solve
+# does not drop the mesh's zeroed pixels, so #756 leaves it where it was; #682's
+# pseudo-determinant moved it by +9.21 (from 26965.853074123428), re-pinned
+# 2026-12-21.
+EXPECTED_LOG_EVIDENCE_HST_STEP_BY_STEP = 26975.06342724745
 
 np.testing.assert_allclose(
     log_evidence_ref,

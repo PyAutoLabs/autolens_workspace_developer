@@ -300,8 +300,20 @@ print(f"  log_likelihood = {log_likelihood_ref}")
 # bit-for-bit, so whatever moved this one left the shared adaptive-mesh path
 # alone. Tracked in PyAutoMind as
 # draft/bug/workspaces/gradient_pixelization_pin_residual_drift.md.
-# lp bins [4,2,2] since 2026-09-08 (autolens_profiling#235); expected value not re-measured
-EXPECTED_LOG_EVIDENCE_HST = -64156.79838547805
+#
+# Re-pinned 2026-12-21 (-64156.79838547805 -> -64173.318436927235). Two changes
+# moved it, both measured on one host and one library set on that day:
+#
+#   2026-09-08  this script's lp radial bins went [4,2,1] -> [4,2,2]
+#               (autolens_profiling#235 follow-up, 9e0e351) and the
+#               pin was not re-measured                         -> -25.73
+#   2026-11-09  PyAutoArray a589c35b (#682): log det H is a pseudo-determinant
+#               (the Constant scheme's constant null mode is grounded) -> +9.21
+#
+# Main with bins [4,2,1] and #682 reverted in-process reproduces the old pin to
+# 1e-13. PyAutoArray#756 (adaptive meshes zero their true guard ring) does not
+# move this fiducial: PyAutoArray at #756's parent gives the same value.
+EXPECTED_LOG_EVIDENCE_HST = -64173.318436927235
 
 np.testing.assert_allclose(
     log_evidence_ref,
