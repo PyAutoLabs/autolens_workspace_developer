@@ -8,23 +8,25 @@ weights via a CPU ``pure_callback``) to ``al.mesh.KNNBarycentric`` (brute-
 force k-nearest-neighbour search in JAX with k=3 + locally-exact barycentric
 weights on the triangle formed by those 3 nearest mesh vertices).
 
-NEGATIVE RESULT (documented here so the record survives)
+MARGINAL RESULT (documented here so the record survives)
 --------------------------------------------------------
 
 At the HST fiducial used here (39x39 overlay → 1231 vertices, MGE-60 lens):
 
-- ``log_evidence`` drifts from Delaunay by ~2.2% (584 nats higher).
+- ``log_evidence`` is ~0.73% from Delaunay (193 nats higher). When this script
+  was written on 2026-05-16 it was ~2.2% (575 nats higher); most of that change
+  is unexplained (see the comment above the pinned value).
 - (Corrected 2026-12-22: this list used to say 60/1291 mesh vertices are never
   used, making ``H`` rank-deficient by 60. Those 60 zero rows are the MGE-60
   lens light's unregularized Gaussians; the 1231-vertex mesh block of ``H`` has
   no zero row.)
-- Per the decision tree in ``PyAutoPrompt/issued/knn_barycentric.md``,
-  this fails the most lenient gate (``rtol=1e-2``) and falls under
-  "abandon; fall back to split-callback approach in
-  PyAutoPrompt/issued/delaunay_research.md".
+- Per the decision tree in ``PyAutoPrompt/issued/knn_barycentric.md``, this
+  passes the most lenient gate (``rtol=1e-2``) but not ``rtol=1e-3``, so the
+  verdict is "marginal, decide case-by-case". It was recorded as "abandon"
+  until 2026-12-22.
 
 This script remains in the repo as documentary evidence — it pins the
-observed KNNBarycentric ``log_evidence`` (26872.33) at ``rtol=1e-4`` as a
+observed KNNBarycentric ``log_evidence`` (26490.50) at ``rtol=1e-4`` as a
 regression catch, separately reports the relative error vs Delaunay's
 26297.52, and prints a science-gate verdict block at the bottom.
 
@@ -1195,13 +1197,12 @@ print(f"  Bar chart saved to:    {chart_path}")
 #
 # This script's reason for existing is the science gate from the wildcard
 # investigation in PyAutoArray PR #318. The verdict at the HST fiducial is
-# **NEGATIVE**: KNNBarycentric's log_evidence drifts from Delaunay's by
-# ~2.2%, well outside the rtol=1e-3 ship-as-opt-in gate and even outside
-# rtol=1e-2 (abandon threshold).
+# **MARGINAL**: KNNBarycentric's log_evidence is ~0.73% from Delaunay's,
+# outside the rtol=1e-3 ship-as-opt-in gate but inside rtol=1e-2.
 #
-# Per the decision tree in PyAutoPrompt/issued/knn_barycentric.md:
-# rtol=1e-2 fail → abandon; fall back to split-callback approach in
-# PyAutoPrompt/issued/delaunay_research.md.
+# Per the decision tree in PyAutoPrompt/issued/knn_barycentric.md, that means
+# "decide case-by-case". Until 2026-12-22 it was recorded as ~2.2%, which fails
+# rtol=1e-2 ("abandon").
 #
 # The assertion below is therefore a regression CATCH for KNNBarycentric's
 # own implementation (pinned to the observed value at rtol=1e-4) — not the
@@ -1209,9 +1210,9 @@ print(f"  Bar chart saved to:    {chart_path}")
 # but not asserted, so future invocations of the script remain informative
 # even though the verdict is already settled.
 
-# NOT re-pinned on 2026-12-22, when this script gives 26490.501493188196 and the
-# assertion below fails. Only part of the gap is attributed to a change, measured
-# on one host and one library set on that day:
+# Re-pinned on 2026-12-22 from 26872.328684558823 (observed 2026-05-16), on the
+# maintainer's decision. Only part of the change is explained, measured on one host
+# and one library set on that day:
 #
 #   2026-09-08  lp radial bins [4,2,1] -> [4,2,2] (autolens_profiling#235)
 #                                                               ->  -0.008
@@ -1223,10 +1224,8 @@ print(f"  Bar chart saved to:    {chart_path}")
 # Main with all three undone gives 26494.035689257886, and so do this script and
 # the whole PyAuto stack as committed when the pin was written (2026-05-16), run
 # in today's Python environment. So the remaining -378.293 is not a PyAuto change
-# since the pin, and its cause is unknown. At today's value the
-# relative error against Delaunay is 7.3e-3, inside the rtol=1e-2 gate this
-# script records as failed, so re-pinning also means revisiting the verdict.
-EXPECTED_KNNBARY_LOG_EVIDENCE_HST = 26872.328684558823  # observed 2026-05-16
+# since the old pin, and its cause is unknown.
+EXPECTED_KNNBARY_LOG_EVIDENCE_HST = 26490.501493188196  # observed 2026-12-22
 DELAUNAY_HST_REFERENCE = (
     26297.519864022877  # Delaunay value at same fiducial (from delaunay.py)
 )
