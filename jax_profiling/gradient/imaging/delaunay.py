@@ -323,10 +323,21 @@ print(f"  log_evidence   = {log_evidence_ref}")
 print(f"  log_likelihood = {log_likelihood_ref}")
 
 # Reference value for the perturbed-params setup (PRNGKey(42), uniform 0.01-0.05).
-# Differs from delaunay.py's +29179.95 (un-perturbed prior medians) — same
-# pattern as pixelization_gradients.py vs pixelization.py.
-# lp bins [4,2,2] since 2026-09-08 (autolens_profiling#235); expected value not re-measured
-EXPECTED_LOG_EVIDENCE_HST = -62305.31055677842
+# Differs from misc/delaunay_sparse_cpu.py's +29188.77 (same fiducial at the
+# un-perturbed prior medians) — same pattern as pixelization_gradients.py vs
+# pixelization.py.
+#
+# Re-pinned 2026-12-22 (-62305.31055677842 -> -62322.21868367071). Two changes
+# moved it, both measured on one host and one library set on that day:
+#
+#   2026-09-08  lp radial bins [4,2,1] -> [4,2,2] (autolens_profiling#235)
+#                                                               -> -26.118
+#   2026-11-09  PyAutoArray a589c35b (#682): log det H is a pseudo-determinant
+#               (ConstantSplit's constant null mode is grounded) -> +9.210
+#
+# Main with bins [4,2,1] and #682 reverted in-process reproduces the old pin to
+# 3e-14 relative.
+EXPECTED_LOG_EVIDENCE_HST = -62322.21868367071
 
 np.testing.assert_allclose(
     log_evidence_ref,

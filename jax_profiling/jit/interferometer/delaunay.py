@@ -800,6 +800,8 @@ def compute_log_evidence(
     curvature_matrix,
     regularization_matrix,
     mapper_indices,
+    grounded_indices,
+    log_det_regularization_offset,
 ):
     """Visibility-space log-evidence — five-term formula matching the production
     ``FitInterferometer.log_evidence``.
@@ -823,12 +825,12 @@ def compute_log_evidence(
     # Complexity terms (Cholesky log-det matching production)
     curvature_reg_matrix = curvature_matrix + regularization_matrix
     creg_reduced = curvature_reg_matrix[mapper_indices][:, mapper_indices]
-    reg_reduced = regularization_matrix[mapper_indices][:, mapper_indices]
+    reg_grounded = regularization_matrix[grounded_indices][:, grounded_indices]
     log_det_curvature_reg = 2.0 * jnp.sum(
         jnp.log(jnp.diag(jnp.linalg.cholesky(creg_reduced)))
     )
-    log_det_regularization = 2.0 * jnp.sum(
-        jnp.log(jnp.diag(jnp.linalg.cholesky(reg_reduced)))
+    log_det_regularization = log_det_regularization_offset + 2.0 * jnp.sum(
+        jnp.log(jnp.diag(jnp.linalg.cholesky(reg_grounded)))
     )
 
     # Noise normalisation (real + imag)
@@ -848,7 +850,17 @@ def compute_log_evidence(
 # For the JIT correctness check we recompute log_evidence using the inversion's
 # own reconstruction and curvature matrix to avoid accumulated FP drift
 # (matching the imaging sibling's pattern).
-mapper_indices_jnp = jnp.array(np.asarray(inversion.mapper_indices))
+mapper_indices = np.asarray(inversion.mapper_indices)
+mapper_indices_jnp = jnp.array(mapper_indices)
+# ln[det(H)] is a pseudo-determinant since PyAutoArray#682. ConstantSplit has an
+# exact constant null mode, held up only by a ~1e-8 diagonal jitter, so the library
+# "grounds" it: it deletes one pixel's row and column and adds log(P_b), the log of
+# the block size. The determinant of the jittered matrix instead gives an evidence
+# 9.21 lower. Mirror the grounding with the inversion's own block bookkeeping.
+_grounded_indexes, log_det_regularization_offset = (
+    inversion._intrinsic_regularization_blocks
+)
+grounded_indices_jnp = jnp.array(np.delete(mapper_indices, _grounded_indexes))
 inv_recon_jnp = jnp.asarray(inversion.reconstruction)
 inv_curv_jnp = jnp.asarray(inversion.curvature_matrix)
 reg_jnp = jnp.array(regularization_matrix)
@@ -865,6 +877,8 @@ with timer.section("log_evidence_eager"):
         curvature_matrix,
         reg_jnp,
         mapper_indices_jnp,
+        grounded_indices_jnp,
+        log_det_regularization_offset,
     )
     block(log_evidence)
 
@@ -881,6 +895,8 @@ _, log_evidence = jit_profile(
     curvature_matrix,
     reg_jnp,
     mapper_indices_jnp,
+    grounded_indices_jnp,
+    log_det_regularization_offset,
 )
 likelihood_steps.append(("Mapped recon + log evidence", timer.records[-1][1] / 10))
 
@@ -898,6 +914,8 @@ log_evidence_check = compute_log_evidence(
     inv_curv_jnp,
     reg_jnp,
     mapper_indices_jnp,
+    grounded_indices_jnp,
+    log_det_regularization_offset,
 )
 print(f"  log_evidence (inv matrices) = {log_evidence_check}")
 print(f"  log_evidence (reference)    = {figure_of_merit_ref}")
@@ -1210,8 +1228,13 @@ print(f"  Bar chart saved to:    {chart_path}")
 # make the full-pipeline log-evidence deterministic at the prior median.
 # Pinned empirically per instrument; ``None`` means "skip the assertion and
 # print the value so it can be pasted in here on a clean run".
+#
+# "sma" re-pinned 2026-12-22 (-3167.5258928840763 -> -3158.2712950223067): since
+# PyAutoArray a589c35b (#682) log det H is a pseudo-determinant (ConstantSplit's
+# constant null mode is grounded), worth +9.210. Main with #682 reverted
+# in-process gives -3167.481645103528, i.e. the old pin to 1.4e-5 relative.
 EXPECTED_LOG_EVIDENCE = {
-    "sma": -3167.5258928840763,
+    "sma": -3158.2712950223067,
     "alma": None,
     "hannah": -204838.07924622478,
 }
