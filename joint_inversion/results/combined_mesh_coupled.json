@@ -1,0 +1,518 @@
+[
+ {
+  "source": "profiling",
+  "seed": 1,
+  "pixels": 500,
+  "arms": {
+   "reference": {
+    "log_evidence": [
+     31422.382851077782,
+     3641.3448448176105
+    ],
+    "regularization": [
+     [
+      -0.5028080671374189,
+      0.12716382290942851,
+      -2.999758095542118
+     ],
+     [
+      -4.0,
+      0.11218990426012829,
+      -3.0
+     ]
+    ],
+    "chi_squared_source": [
+     0.8982850344395219,
+     0.9335286245495796
+    ],
+    "chi_squared_only_this_band": [
+     0.9876717428660837,
+     null
+    ],
+    "image_pixels_only_this_band": [
+     120,
+     0
+    ],
+    "mesh_points_only_this_band": [
+     22,
+     0
+    ],
+    "coupled": {
+     "log_evidence": 35075.690129142415,
+     "coefficient": 1.5075206949945907,
+     "flux_scale": 1.9041487800911525
+    }
+   },
+   "combined": {
+    "log_evidence": [
+     31412.576947836864,
+     3653.8275551820707
+    ],
+    "regularization": [
+     [
+      -0.1491966994017319,
+      0.161642975618786,
+      -3.0
+     ],
+     [
+      -4.0,
+      0.15534223394040864,
+      -3.0
+     ]
+    ],
+    "chi_squared_source": [
+     0.9073734967336322,
+     0.9463112747047743
+    ],
+    "chi_squared_only_this_band": [
+     0.988040836250346,
+     null
+    ],
+    "image_pixels_only_this_band": [
+     120,
+     0
+    ],
+    "mesh_points_only_this_band": [
+     20,
+     0
+    ],
+    "coupled": {
+     "log_evidence": 35080.94603626269,
+     "coefficient": 1.7229842185050779,
+     "flux_scale": 1.890892587519201
+    }
+   }
+  },
+  "seconds": 93.3
+ },
+ {
+  "source": "profiling",
+  "seed": 2,
+  "pixels": 500,
+  "arms": {
+   "reference": {
+    "log_evidence": [
+     31356.799999864306,
+     3594.947619254267
+    ],
+    "regularization": [
+     [
+      -0.09861465549362515,
+      0.10869287532666347,
+      -3.0
+     ],
+     [
+      -4.0,
+      0.14875822880914585,
+      -2.9988281677237367
+     ]
+    ],
+    "chi_squared_source": [
+     0.8863912031388287,
+     0.7230735955060628
+    ],
+    "chi_squared_only_this_band": [
+     0.9158746521305959,
+     null
+    ],
+    "image_pixels_only_this_band": [
+     102,
+     0
+    ],
+    "mesh_points_only_this_band": [
+     8,
+     0
+    ],
+    "coupled": {
+     "log_evidence": 34971.965958737754,
+     "coefficient": 2.2603065429119478,
+     "flux_scale": 1.871488560928736
+    }
+   },
+   "combined": {
+    "log_evidence": [
+     31382.759535730485,
+     3583.815947621163
+    ],
+    "regularization": [
+     [
+      -0.19032827545221073,
+      0.16337024709560616,
+      -2.9982915051789982
+     ],
+     [
+      -4.0,
+      0.09483606781668448,
+      -3.0
+     ]
+    ],
+    "chi_squared_source": [
+     0.8837465433287612,
+     0.7296420383066201
+    ],
+    "chi_squared_only_this_band": [
+     0.9159788341888869,
+     null
+    ],
+    "image_pixels_only_this_band": [
+     102,
+     0
+    ],
+    "mesh_points_only_this_band": [
+     11,
+     0
+    ],
+    "coupled": {
+     "log_evidence": 34982.462526136005,
+     "coefficient": 1.8781145464556948,
+     "flux_scale": 1.8841654938059502
+    }
+   }
+  },
+  "seconds": 93.6
+ },
+ {
+  "source": "profiling",
+  "seed": 3,
+  "pixels": 500,
+  "arms": {
+   "reference": {
+    "log_evidence": [
+     31251.48766662706,
+     3617.3912055546953
+    ],
+    "regularization": [
+     [
+      -0.09061632482219853,
+      0.041653301864430385,
+      -3.0
+     ],
+     [
+      -4.0,
+      0.12904100541850538,
+      -3.0
+     ]
+    ],
+    "chi_squared_source": [
+     0.8402153033717906,
+     0.8962877332351471
+    ],
+    "chi_squared_only_this_band": [
+     0.9526514092391279,
+     null
+    ],
+    "image_pixels_only_this_band": [
+     112,
+     0
+    ],
+    "mesh_points_only_this_band": [
+     6,
+     0
+    ],
+    "coupled": {
+     "log_evidence": 34888.962042267565,
+     "coefficient": 2.081833841556022,
+     "flux_scale": 1.8808986937089165
+    }
+   },
+   "combined": {
+    "log_evidence": [
+     31381.878974212108,
+     3625.996054198328
+    ],
+    "regularization": [
+     [
+      -0.11171437522206101,
+      0.17550385377948158,
+      -3.0
+     ],
+     [
+      -4.0,
+      0.09679448901021709,
+      -3.0
+     ]
+    ],
+    "chi_squared_source": [
+     0.8371608283115655,
+     0.8381925510019889
+    ],
+    "chi_squared_only_this_band": [
+     0.9449628064767992,
+     null
+    ],
+    "image_pixels_only_this_band": [
+     112,
+     0
+    ],
+    "mesh_points_only_this_band": [
+     20,
+     0
+    ],
+    "coupled": {
+     "log_evidence": 35028.06555803622,
+     "coefficient": 2.487050750680673,
+     "flux_scale": 1.8662707591387575
+    }
+   }
+  },
+  "seconds": 89.0
+ },
+ {
+  "source": "red_clump",
+  "seed": 1,
+  "pixels": 500,
+  "arms": {
+   "reference": {
+    "log_evidence": [
+     31422.382851077782,
+     1367.4601178668208
+    ],
+    "regularization": [
+     [
+      -0.5028080671374189,
+      0.12716382290942851,
+      -2.999758095542118
+     ],
+     [
+      -0.599494849203223,
+      -0.08429979549992855,
+      -2.852393288729361
+     ]
+    ],
+    "chi_squared_source": [
+     0.8982850344395217,
+     50.245845065010855
+    ],
+    "chi_squared_only_this_band": [
+     0.9064919995085307,
+     130.95975986574823
+    ],
+    "image_pixels_only_this_band": [
+     1384,
+     128
+    ],
+    "mesh_points_only_this_band": [
+     296,
+     0
+    ],
+    "coupled": {
+     "log_evidence": 32803.79523972099,
+     "coefficient": 0.13172717737746328,
+     "flux_scale": 0.26795751562027714
+    }
+   },
+   "combined": {
+    "log_evidence": [
+     31427.362047617506,
+     3746.2790893315478
+    ],
+    "regularization": [
+     [
+      -0.07009748808263278,
+      0.15553581597114452,
+      -2.9970125025938916
+     ],
+     [
+      -1.2795441298565022,
+      0.14304861677722228,
+      -3.0
+     ]
+    ],
+    "chi_squared_source": [
+     0.9012900334993648,
+     1.20372716313087
+    ],
+    "chi_squared_only_this_band": [
+     0.9094005405434593,
+     2.033175898041073
+    ],
+    "image_pixels_only_this_band": [
+     1384,
+     128
+    ],
+    "mesh_points_only_this_band": [
+     276,
+     20
+    ],
+    "coupled": {
+     "log_evidence": 35173.43946940327,
+     "coefficient": 0.0007028699885226716,
+     "flux_scale": 0.315865729413617
+    }
+   }
+  },
+  "seconds": 96.2
+ },
+ {
+  "source": "red_clump",
+  "seed": 2,
+  "pixels": 500,
+  "arms": {
+   "reference": {
+    "log_evidence": [
+     31356.799999864306,
+     2404.5880416759805
+    ],
+    "regularization": [
+     [
+      -0.09861465549362515,
+      0.10869287532666347,
+      -3.0
+     ],
+     [
+      -0.47028309473498836,
+      0.028194152656000213,
+      -3.0
+     ]
+    ],
+    "chi_squared_source": [
+     0.8863912031388297,
+     24.845338335691995
+    ],
+    "chi_squared_only_this_band": [
+     0.8717675341614073,
+     68.52578628513103
+    ],
+    "image_pixels_only_this_band": [
+     1374,
+     129
+    ],
+    "mesh_points_only_this_band": [
+     296,
+     1
+    ],
+    "coupled": {
+     "log_evidence": 33775.28099298784,
+     "coefficient": 0.1435323141600939,
+     "flux_scale": 0.26926321429808925
+    }
+   },
+   "combined": {
+    "log_evidence": [
+     31330.897750556614,
+     3665.8977736488323
+    ],
+    "regularization": [
+     [
+      -0.10618827675008122,
+      0.1064427425759217,
+      -3.0
+     ],
+     [
+      -4.0,
+      0.1064332415827455,
+      -3.0
+     ]
+    ],
+    "chi_squared_source": [
+     0.8938952670989628,
+     0.9768171800526133
+    ],
+    "chi_squared_only_this_band": [
+     0.8786603887522112,
+     2.181687554332596
+    ],
+    "image_pixels_only_this_band": [
+     1374,
+     129
+    ],
+    "mesh_points_only_this_band": [
+     268,
+     22
+    ],
+    "coupled": {
+     "log_evidence": 34995.04166915065,
+     "coefficient": 0.000505406411576048,
+     "flux_scale": 0.3464842340992001
+    }
+   }
+  },
+  "seconds": 90.5
+ },
+ {
+  "source": "red_clump",
+  "seed": 3,
+  "pixels": 500,
+  "arms": {
+   "reference": {
+    "log_evidence": [
+     31251.48766662706,
+     2495.319489181771
+    ],
+    "regularization": [
+     [
+      -0.09061632482219853,
+      0.041653301864430385,
+      -3.0
+     ],
+     [
+      -0.7021940725575617,
+      -0.063397187113272,
+      -2.9995972147545498
+     ]
+    ],
+    "chi_squared_source": [
+     0.840215303371791,
+     25.979732352743554
+    ],
+    "chi_squared_only_this_band": [
+     0.8420430468327528,
+     59.570003776279435
+    ],
+    "image_pixels_only_this_band": [
+     1396,
+     128
+    ],
+    "mesh_points_only_this_band": [
+     294,
+     1
+    ],
+    "coupled": {
+     "log_evidence": 33759.413465903155,
+     "coefficient": 0.10255043336945514,
+     "flux_scale": 0.27010570593126226
+    }
+   },
+   "combined": {
+    "log_evidence": [
+     31359.28519186202,
+     3698.2060756908227
+    ],
+    "regularization": [
+     [
+      -0.17478457828697014,
+      0.15104972931683103,
+      -3.0
+     ],
+     [
+      -4.0,
+      0.10665141119632168,
+      -3.0
+     ]
+    ],
+    "chi_squared_source": [
+     0.8376218603615279,
+     2.0699498949796813
+    ],
+    "chi_squared_only_this_band": [
+     0.8385641349776264,
+     4.273188656008238
+    ],
+    "image_pixels_only_this_band": [
+     1396,
+     128
+    ],
+    "mesh_points_only_this_band": [
+     283,
+     21
+    ],
+    "coupled": {
+     "log_evidence": 35053.93825868167,
+     "coefficient": 0.0003560922321402949,
+     "flux_scale": 0.44537030656885446
+    }
+   }
+  },
+  "seconds": 91.1
+ }
+]
