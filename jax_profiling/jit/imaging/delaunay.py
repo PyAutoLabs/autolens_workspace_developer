@@ -790,10 +790,17 @@ def compute_log_evidence(
     reconstruction,
     curvature_matrix,
     regularization_matrix,
+    mapper_indices,
+    grounded_indices,
+    log_det_regularization_offset,
 ):
     """Compute the full log evidence including all five terms:
 
     -2 ln e = chi^2 + s^T H s + ln[det(F+H)] - ln[det(H)] + noise_norm
+
+    The two log-determinants span the mapper block alone (`mapper_indices`), and
+    ln[det(H)] is the library's pseudo-determinant: the grounded block
+    (`grounded_indices`) plus log(P_b) (`log_det_regularization_offset`).
     """
     # Map reconstruction to image
     mapped_recon = al.util.inversion.mapped_reconstructed_data_via_mapping_matrix_from(
@@ -817,9 +824,12 @@ def compute_log_evidence(
     # Curvature + regularization matrix
     curvature_reg_matrix = curvature_matrix + regularization_matrix
 
-    # Log determinant terms
-    sign_cr, log_det_curvature_reg = jnp.linalg.slogdet(curvature_reg_matrix)
-    sign_r, log_det_regularization = jnp.linalg.slogdet(regularization_matrix)
+    # Log determinant terms (mapper block, H grounded — see docstring)
+    creg_reduced = curvature_reg_matrix[mapper_indices][:, mapper_indices]
+    reg_grounded = regularization_matrix[grounded_indices][:, grounded_indices]
+    sign_cr, log_det_curvature_reg = jnp.linalg.slogdet(creg_reduced)
+    sign_r, log_det_regularization = jnp.linalg.slogdet(reg_grounded)
+    log_det_regularization = log_det_regularization + log_det_regularization_offset
 
     # Noise normalization
     noise_normalization = jnp.sum(jnp.log(2 * jnp.pi * noise_map**2))
@@ -843,6 +853,21 @@ recon_jnp = jnp.array(reconstruction)
 curv_jnp = jnp.array(curvature_matrix)
 reg_jnp = jnp.array(regularization_matrix)
 
+# The 60 linear MGE Gaussians are unregularized, so the full H has 60 zero rows
+# and columns, det(H) = 0 and ln[det(H)] = -inf. `Inversion.log_det_*` therefore
+# evaluates both log-det terms on the mapper block alone. Within that block
+# ConstantSplit has an exact constant null mode, held up only by a ~1e-8 diagonal
+# jitter, so since PyAutoArray#682 the library "grounds" it: it deletes one
+# pixel's row and column and adds log(P_b), the log of the block size. Mirror
+# both with the inversion's own bookkeeping, so the evidence below is the
+# quantity `figure_of_merit` reports.
+mapper_indices = np.asarray(inversion.mapper_indices)
+_grounded_indexes, log_det_regularization_offset = (
+    inversion._intrinsic_regularization_blocks
+)
+mapper_indices_jnp = jnp.array(mapper_indices)
+grounded_indices_jnp = jnp.array(np.delete(mapper_indices, _grounded_indexes))
+
 with timer.section("log_evidence_eager"):
     log_evidence = compute_log_evidence(
         data_array,
@@ -852,6 +877,9 @@ with timer.section("log_evidence_eager"):
         recon_jnp,
         curv_jnp,
         reg_jnp,
+        mapper_indices_jnp,
+        grounded_indices_jnp,
+        log_det_regularization_offset,
     )
     block(log_evidence)
 
@@ -865,6 +893,9 @@ _, log_evidence = jit_profile(
     recon_jnp,
     curv_jnp,
     reg_jnp,
+    mapper_indices_jnp,
+    grounded_indices_jnp,
+    log_det_regularization_offset,
 )
 likelihood_steps.append(("Mapped recon + log evidence", timer.records[-1][1] / 10))
 
@@ -883,6 +914,9 @@ log_evidence_check = compute_log_evidence(
     inv_recon_jnp,
     inv_curv_jnp,
     reg_jnp,
+    mapper_indices_jnp,
+    grounded_indices_jnp,
+    log_det_regularization_offset,
 )
 print(f"  log_evidence (inv matrices) = {log_evidence_check}")
 print(f"  log_evidence (reference)    = {log_evidence_ref}")
@@ -1140,9 +1174,19 @@ print(f"  Bar chart saved to:    {chart_path}")
 # Simulator truth parameters via GaussianPrior(mean=truth, sigma=small)
 # make the full-pipeline log-evidence deterministic at the prior median.
 # vmap result asserted only when DELAUNAY_VMAP=1 (vmap compile takes 20+ min).
-# lp bins [4,2,2] since 2026-09-08 (autolens_profiling#235); expected value not re-measured
+#
+# Re-pinned 2026-12-22 (26288.321397232066 -> 26297.519864022877). Two changes
+# moved it, both measured on one host and one library set on that day:
+#
+#   2026-09-08  lp radial bins [4,2,1] -> [4,2,2] (autolens_profiling#235)
+#                                                               -> -0.012
+#   2026-11-09  PyAutoArray a589c35b (#682): log det H is a pseudo-determinant
+#               (ConstantSplit's constant null mode is grounded) -> +9.210
+#
+# Main with bins [4,2,1] and #682 reverted in-process reproduces the old pin to
+# 2e-13 relative.
 EXPECTED_LOG_EVIDENCE_HST = (
-    26288.321397232066  # 39x39 overlay → 1231 vertices, MGE-60 lens
+    26297.519864022877  # 39x39 overlay → 1231 vertices, MGE-60 lens
 )
 
 np.testing.assert_allclose(

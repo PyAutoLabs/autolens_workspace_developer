@@ -377,10 +377,20 @@ print(f"  log_evidence   = {log_evidence_sparse}")
 print(f"  log_likelihood = {log_likelihood_sparse}")
 
 # --- Reference 3: JAX gold value imported from delaunay.py -------------------
-# Must stay in sync with delaunay.py's EXPECTED_LOG_EVIDENCE_HST.
-
-# lp bins [4,2,2] since 2026-09-08 (autolens_profiling#235); expected value not re-measured
-EXPECTED_LOG_EVIDENCE_HST = 29179.9490711974
+# This script keeps delaunay.py's earlier fiducial (26x26 overlay, Sersic lens
+# light), so its value is not delaunay.py's EXPECTED_LOG_EVIDENCE_HST.
+#
+# Re-pinned 2026-12-22 (29179.9490711974 -> 29188.77257568226). Two changes moved
+# it, both measured on one host and one library set on that day:
+#
+#   2026-09-08  lp radial bins [4,2,1] -> [4,2,2] (autolens_profiling#235)
+#                                                               -> -0.387
+#   2026-11-09  PyAutoArray a589c35b (#682): log det H is a pseudo-determinant
+#               (ConstantSplit's constant null mode is grounded) -> +9.210
+#
+# Main with bins [4,2,1] and #682 reverted in-process reproduces the old pin to
+# 1e-13 relative.
+EXPECTED_LOG_EVIDENCE_HST = 29188.77257568226
 
 # --- Three-way comparison ----------------------------------------------------
 
