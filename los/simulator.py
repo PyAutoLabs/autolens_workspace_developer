@@ -149,11 +149,13 @@ Each row contains ``[A, B]`` where:
  - For the mass-concentration relation: ``c(m) = A * log10(m) + B``
 
 These coefficients were computed using the Sheth-Mo-Tormen mass function and the Ludlow+16
-concentration-mass relation for Planck15 cosmology at the redshift of each plane centre.
+concentration-mass relation for the cosmology below, at the redshift of each plane centre.
 
-If you have ``hmf`` and ``colossus`` installed, you can pass ``cosmology_astropy`` and
-``cosmology_name_colossus`` to ``LOSSampler`` instead, and it will compute these automatically.
+If you have ``hmf`` and ``colossus`` installed, you can omit both coefficients from the ``LOSSampler``
+instead, and it will compute these automatically from its ``cosmology``.
 """
+cosmology = al.cosmo.Planck15()
+
 _, plane_centres = los_planes_from(
     z_lens=z_lens,
     z_source=z_source,
@@ -168,16 +170,17 @@ print(f"Plane centres: {plane_centres}")
 
 try:
     from autolens.lens.los import mass_function_ab_from, mass_concentration_ab_from
-    from astropy.cosmology import Planck15 as astropy_planck15
 
     mass_function_coefficients = np.zeros((n_planes, 2))
     mass_concentration_coefficients = np.zeros((n_planes, 2))
 
     for i, z in enumerate(plane_centres):
         mass_function_coefficients[i] = mass_function_ab_from(
-            redshift=z, cosmology_astropy=astropy_planck15
+            redshift=z, cosmology=cosmology
         )
-        mass_concentration_coefficients[i] = mass_concentration_ab_from(redshift=z)
+        mass_concentration_coefficients[i] = mass_concentration_ab_from(
+            redshift=z, cosmology=cosmology
+        )
 
     print(
         "Computed mass function and mass-concentration coefficients from hmf/colossus."
@@ -200,10 +203,6 @@ The ``LOSSampler`` handles the full pipeline:
  4. Computes the negative kappa sheet for each plane.
  5. Returns a list of ``Galaxy`` objects ready for the ``Tracer``.
 """
-from autogalaxy.cosmology import Planck15
-
-cosmology = Planck15()
-
 sampler = LOSSampler(
     z_lens=z_lens,
     z_source=z_source,
@@ -275,7 +274,7 @@ source_galaxy = al.Galaxy(
 
 all_galaxies = los_galaxies + [lens_galaxy, source_galaxy]
 
-tracer = al.Tracer(galaxies=all_galaxies, fields=[field])
+tracer = al.Tracer(galaxies=all_galaxies, fields=[field], cosmology=cosmology)
 
 """
 We can plot the tracer's image to see the combined lensing effect of the main lens
