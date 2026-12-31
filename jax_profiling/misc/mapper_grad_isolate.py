@@ -9,6 +9,9 @@ Interpretation:
   in the step between them.
 - ``sum(M**2)`` earlier showed JAX=-2.3e25, FD=1643 for the full mapping
   matrix. We drill in from there.
+
+The interpolator is the one of the ``RectangularBilinearAdapt*`` meshes, whose transform is the rank CDF
+(``transform="rank"``).
 """
 
 from autolens import jax_wrapper  # noqa: F401 — must be first
@@ -25,7 +28,7 @@ from functools import partial
 import autolens as al
 import autoarray as aa
 from autoarray.inversion.mesh.interpolator.rectangular import (
-    create_transforms,
+    create_transforms_rank,
     adaptive_rectangular_mappings_weights_via_interpolation_from,
 )
 
@@ -120,12 +123,12 @@ def _stage(eps, which):
     if which == "source_grid_scaled":
         return jnp.sum(source_grid_scaled**2)
 
-    transform, _ = create_transforms(
-        source_grid_scaled, mesh_pixels=SRC_GRID_SIZE, mesh_weight_map=None, xp=jnp
+    transform, _ = create_transforms_rank(
+        source_grid_scaled, mesh_weight_map=None, xp=jnp
     )
 
     if which == "sort_points":
-        # internal access: replicate what create_transforms does
+        # internal access: replicate what create_transforms_rank does
         sort_points = jnp.sort(source_grid_scaled, axis=0)
         return jnp.sum(sort_points**2)
 
@@ -165,6 +168,7 @@ def _stage(eps, which):
         data_grid=data_grid,
         data_grid_over_sampled=data_grid_over,
         mesh_weight_map=None,
+        transform="rank",
         xp=jnp,
     )
     if which == "weights_util":
