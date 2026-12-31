@@ -120,7 +120,9 @@ def _stage(eps, which):
     if which == "source_grid_scaled":
         return jnp.sum(source_grid_scaled**2)
 
-    transform, _ = create_transforms(source_grid_scaled, mesh_weight_map=None, xp=jnp)
+    transform, _ = create_transforms(
+        source_grid_scaled, mesh_pixels=SRC_GRID_SIZE, mesh_weight_map=None, xp=jnp
+    )
 
     if which == "sort_points":
         # internal access: replicate what create_transforms does

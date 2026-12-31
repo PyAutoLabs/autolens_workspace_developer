@@ -4,17 +4,14 @@ shape_native = (10, 10)
 
 grid = aa.Grid2D.uniform(shape_native=shape_native, pixel_scales=0.1)
 
-mesh = aa.Mesh2DRectangularUniform.overlay_grid(
-    shape_native=(5, 5), grid=grid, buffer=1e-8
-)
+mesh = aa.mesh.RectangularUniform(shape=(5, 5))
 
-mapper_grids = aa.MapperGrids(
-    mask=None,
+interpolator = mesh.interpolator_from(
     source_plane_data_grid=grid,
-    source_plane_mesh_grid=mesh,
+    source_plane_mesh_grid=None,
 )
 
-mapper = aa.Mapper(mapper_grids=mapper_grids, regularization=None)
+mapper = aa.Mapper(interpolator=interpolator, regularization=None)
 
-print(mapper_grids.source_plane_mesh_grid)
-print(mapper.edges_transformed)
+print(mapper.source_plane_mesh_grid)
+print(mapper.mesh_geometry.edges_transformed)

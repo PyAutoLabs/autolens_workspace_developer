@@ -116,34 +116,20 @@ dataset = dataset.apply_over_sampling(over_sample_size_lp=over_sample_size)
 
 
 """
-__JAX & Preloads__
+__Image Mesh__
 
-In JAX, calculations must use static shaped arrays with known and fixed indexes. For certain calculations in the
-pixelization, this information has to be passed in before the pixelization is performed. Below, we do this for 3
-inputs:
+The vertices of the Delaunay mesh are computed in the image-plane before the fit, by overlaying a uniform grid over the
+mask. They are passed to the analysis via the `AdaptImages` object below, which pairs them with the source galaxy.
 
-- `total_linear_light_profiles`: The number of linear light profiles in the model. This is 0 because we are not
-  fitting any linear light profiles to the data, primarily because the lens light is omitted.
-
-- `total_mapper_pixels`: The number of source pixels in the rectangular pixelization mesh. This is required to set up 
-  the arrays that perform the linear algebra of the pixelization.
-
-- `source_pixel_zeroed_indices`: The indices of source pixels on its edge, which when the source is reconstructed 
-  are forced to values of zero, a technique tests have shown are required to give accruate lens models.
-
-The `image_mesh` can be ignored, it is legacy API from previous versions which may or may not be reintegrated in future
-versions.
+A ring of `edge_pixels_total` vertices is added at the edge of the mask, and the reconstructed source is forced to 
+values of zero there, a technique tests have shown is required to give accurate lens models.
 """
-image_mesh = None
-mesh_shape = (30, 30)
-total_mapper_pixels = mesh_shape[0] * mesh_shape[1]
+edge_pixels_total = 30
 
-preloads = al.Preloads(
-    mapper_indices=al.mapper_indices_from(
-        total_linear_light_profiles=0, total_mapper_pixels=total_mapper_pixels
-    ),
-    source_pixel_zeroed_indices=al.rectangular_edge_pixel_list_from(mesh_shape),
-)
+image_mesh = al.image_mesh.Overlay(shape=(40, 40), edge_pixels=edge_pixels_total)
+# image_mesh = al.image_mesh.Hilbert(pixels=1000, weight_power=1.7)  # Also needs `adapt_data` and an edge ring.
+
+image_plane_mesh_grid = image_mesh.image_plane_mesh_grid_from(mask=dataset.mask)
 
 """
 __Model__
@@ -194,19 +180,17 @@ field = af.Model(al.MassField, redshift=0.5, shear=shear)
 
 # Source:
 
-mesh = al.mesh.Delaunay()
+mesh = al.mesh.Delaunay(
+    pixels=image_plane_mesh_grid.shape[0] - edge_pixels_total,
+    zeroed_pixels=edge_pixels_total,
+)
 # regularization = al.reg.Constant(coefficient=1.0)
 
 # regularization = al.reg.GaussianKernel(coefficient=1.0, scale=1.0)
 
 regularization = al.reg.Adapt()
 
-pixelization = al.Pixelization(
-    image_mesh=al.image_mesh.Overlay(shape=(40, 40)),
-    #    image_mesh=al.image_mesh.Hilbert(pixels=1000, weight_power=1.7),
-    mesh=mesh,
-    regularization=regularization,
-)
+pixelization = al.Pixelization(mesh=mesh, regularization=regularization)
 
 source = af.Model(al.Galaxy, redshift=1.0, pixelization=pixelization)
 
@@ -235,15 +219,15 @@ import jax.numpy as jnp
 analysis = al.AnalysisImaging(
     dataset=dataset,
     #    positions_likelihood_list=[al.PositionsLH(threshold=0.4, positions=positions)],
-    settings=al.Settings(
-        use_sparse_linalg=False,
-        force_edge_pixels_to_zeros=True,
+    adapt_images=al.AdaptImages(
+        galaxy_name_image_dict=galaxy_name_image_dict,
+        galaxy_name_image_plane_mesh_grid_dict={
+            "('galaxies', 'source')": image_plane_mesh_grid
+        },
     ),
-    preloads=preloads,
+    settings=al.Settings(use_edge_zeroed_pixels=True),
     raise_inversion_positions_likelihood_exception=False,
 )
-
-analysis._adapt_images = al.AdaptImages(galaxy_name_image_dict=galaxy_name_image_dict)
 
 """
 Output an image of the fit, so that we can inspect that it fits the data as expected.

@@ -113,16 +113,17 @@ interferometer dataset.
 dataset = simulator.via_tracer_from(tracer=tracer, grid=grid)
 
 """
-Lets plot the simulated interferometer dataset before we output it to fits.
+Lets plot the dirty images of the simulated interferometer dataset before we output it to fits.
 """
-aplt.plot_array(array=dataset.data)
+aplt.subplot_interferometer_dirty_images(dataset=dataset)
 
 """
 __Output__
 
 Output the simulated dataset to the dataset path as .fits files.
 """
-dataset.output_to_fits(
+aplt.fits_interferometer(
+    dataset=dataset,
     data_path=Path(dataset_path) / "data.fits",
     noise_map_path=Path(dataset_path) / "noise_map.fits",
     uv_wavelengths_path=Path(dataset_path) / "uv_wavelengths.fits",
@@ -134,7 +135,9 @@ __Visualize__
 
 Output a subplot of the simulated dataset, the image and the tracer's quantities to the dataset path as .png files.
 """
-aplt.plot_array(array=dataset.data, output_path=dataset_path, output_format="png")
+aplt.subplot_interferometer_dirty_images(
+    dataset=dataset, output_path=dataset_path, output_format="png"
+)
 aplt.subplot_tracer(
     tracer=tracer, grid=grid, output_path=dataset_path, output_format="png"
 )

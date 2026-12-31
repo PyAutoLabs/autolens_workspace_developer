@@ -59,18 +59,32 @@ lens_galaxy = al.Galaxy(
 )
 field = al.MassField(redshift=0.5, shear=al.mp.ExternalShear(gamma_1=0.05, gamma_2=0.05))
 
+# The vertices of the Delaunay mesh, with a ring at the edge of the mask where the source is forced to zero.
+
+edge_pixels_total = 30
+
+image_mesh = al.image_mesh.Overlay(shape=(40, 40), edge_pixels=edge_pixels_total)
+
+image_plane_mesh_grid = image_mesh.image_plane_mesh_grid_from(mask=dataset.mask)
+
 source_galaxy = al.Galaxy(
     redshift=1.0,
     pixelization=al.Pixelization(
-        image_mesh=al.image_mesh.Overlay(shape=(40, 40)),
         regularization=al.reg.Constant(coefficient=1.0),
-        mesh=al.mesh.Delaunay(),
+        mesh=al.mesh.Delaunay(
+            pixels=image_plane_mesh_grid.shape[0] - edge_pixels_total,
+            zeroed_pixels=edge_pixels_total,
+        ),
     ),
 )
 
 tracer = al.Tracer(galaxies=[lens_galaxy, source_galaxy], fields=[field])
 
-fit = al.FitImaging(dataset=dataset, tracer=tracer)
+adapt_images = al.AdaptImages(
+    galaxy_image_plane_mesh_grid_dict={source_galaxy: image_plane_mesh_grid}
+)
+
+fit = al.FitImaging(dataset=dataset, tracer=tracer, adapt_images=adapt_images)
 
 """
 __Output__
