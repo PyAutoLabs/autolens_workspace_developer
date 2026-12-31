@@ -248,7 +248,8 @@ print(f"  param_vector shape: {jnp_params.shape}")
 
 print("\n--- Eager baseline ---")
 
-instance = model.instance_from_vector(vector=jnp_params)
+# The fit below uses NumPy, which needs an instance whose parameters are not JAX arrays.
+instance = model.instance_from_vector(vector=np.asarray(jnp_params))
 tracer = al.Tracer(galaxies=list(instance.galaxies), fields=[instance.fields])
 
 fit = al.FitImaging(
