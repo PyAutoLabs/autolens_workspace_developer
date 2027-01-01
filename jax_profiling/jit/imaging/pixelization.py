@@ -435,6 +435,7 @@ print(f"  profile_subtracted shape: {profile_subtracted.shape}")
 
 print("\n--- Step 4: Border relocation ---")
 
+from autoarray.inversion.inversion import constant_mode
 from autoarray.inversion.mesh.border_relocator import BorderRelocator
 
 with timer.section("border_relocator_setup"):
@@ -701,13 +702,17 @@ curvature_reg_reduced = jnp.array(inversion.curvature_reg_matrix_reduced)
 # by 18.42 in log det H, i.e. 9.21 in the evidence, at this fiducial. Mirror
 # the grounding with the inversion's own block bookkeeping, so the evidence
 # below is the quantity `figure_of_merit` reports.
-_grounded_indexes, log_det_regularization_offset = (
-    inversion._intrinsic_regularization_blocks
+_intrinsic_blocks = inversion._intrinsic_regularization_blocks
+_grounded_indexes = constant_mode.level_indexes_from(
+    regularization_matrix=np.asarray(inversion.regularization_matrix_reduced),
+    blocks=_intrinsic_blocks,
+)
+log_det_regularization_offset = float(
+    sum(np.log(params) for _, params in _intrinsic_blocks)
 )
 _regularization_reduced_np = np.asarray(inversion.regularization_matrix_reduced)
 _keep = np.setdiff1d(np.arange(_regularization_reduced_np.shape[0]), _grounded_indexes)
 regularization_reduced = jnp.array(_regularization_reduced_np[_keep][:, _keep])
-log_det_regularization_offset = float(log_det_regularization_offset)
 
 print(f"  regularization_matrix shape (inversion): {regularization_matrix.shape}")
 print(f"  reduced (log-det) matrix shape:          {curvature_reg_reduced.shape}")

@@ -115,34 +115,15 @@ dataset = dataset.apply_over_sampling(over_sample_size_lp=over_sample_size)
 
 
 """
-__JAX & Preloads__
+__JAX & Mesh Shape__
 
-In JAX, calculations must use static shaped arrays with known and fixed indexes. For certain calculations in the
-pixelization, this information has to be passed in before the pixelization is performed. Below, we do this for 3
-inputs:
+In JAX, calculations must use static shaped arrays with known and fixed indexes, so the shape of the rectangular 
+mesh is fixed before the fit. 
 
-- `total_linear_light_profiles`: The number of linear light profiles in the model. This is 0 because we are not
-  fitting any linear light profiles to the data, primarily because the lens light is omitted.
-
-- `total_mapper_pixels`: The number of source pixels in the rectangular pixelization mesh. This is required to set up 
-  the arrays that perform the linear algebra of the pixelization.
-
-- `source_pixel_zeroed_indices`: The indices of source pixels on its edge, which when the source is reconstructed 
-  are forced to values of zero, a technique tests have shown are required to give accruate lens models.
-
-The `image_mesh` can be ignored, it is legacy API from previous versions which may or may not be reintegrated in future
-versions.
+The source pixels at the edge of the mesh are forced to values of zero, a technique tests have shown is required to 
+give accurate lens models. The mesh works out which pixels these are (`mesh.zeroed_pixels`).
 """
-image_mesh = None
 mesh_shape = (30, 30)
-total_mapper_pixels = mesh_shape[0] * mesh_shape[1]
-
-preloads = al.Preloads(
-    mapper_indices=al.mapper_indices_from(
-        total_linear_light_profiles=0, total_mapper_pixels=total_mapper_pixels
-    ),
-    source_pixel_zeroed_indices=al.rectangular_edge_pixel_list_from(mesh_shape),
-)
 
 """
 __Model__
@@ -231,15 +212,11 @@ import jax.numpy as jnp
 analysis = al.AnalysisImaging(
     dataset=dataset,
     #    positions_likelihood_list=[al.PositionsLH(threshold=0.4, positions=positions)],
-    settings=al.Settings(
-        use_sparse_linalg=False,
-        force_edge_pixels_to_zeros=True,
-    ),
-    preloads=preloads,
+    adapt_images=al.AdaptImages(galaxy_name_image_dict=galaxy_name_image_dict),
+    settings=al.Settings(use_edge_zeroed_pixels=True),
     raise_inversion_positions_likelihood_exception=False,
+    use_jax=False,
 )
-
-analysis._adapt_images = al.AdaptImages(galaxy_name_image_dict=galaxy_name_image_dict)
 
 """
 Output an image of the fit, so that we can inspect that it fits the data as expected.
@@ -251,12 +228,12 @@ file_path = Path(al.__version__)
 
 instance = model.instance_from_prior_medians()
 
-fit = analysis.fit_from(instance, xp=np)
+fit = analysis.fit_from(instance)
 
 mapper = fit.inversion.cls_list_from(cls=al.Mapper)[0]
 
 # Unpack edges (assuming shape is (N_edges, 2) → (y_edges, x_edges))
-y_edges, x_edges = mapper.edges_transformed.T  # explicit, safe
+y_edges, x_edges = mapper.mesh_geometry.edges_transformed.T  # explicit, safe
 
 print(y_edges.shape)
 print(x_edges.shape)
@@ -264,7 +241,7 @@ print(x_edges.shape)
 print(y_edges[0:10])
 print(x_edges[0:10])
 
-print(mapper.mapper_grids.source_plane_mesh_grid)
+print(mapper.source_plane_mesh_grid)
 
 reconstruction = fit.inversion.reconstruction_dict[mapper]
 

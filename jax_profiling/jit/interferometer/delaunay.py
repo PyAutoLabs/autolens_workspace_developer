@@ -467,6 +467,7 @@ print(f"  traced_mesh_grids shape: {traced_mesh_grids_raw.shape}")
 
 print("\n--- Step 5: Border relocation ---")
 
+from autoarray.inversion.inversion import constant_mode
 from autoarray.inversion.mesh.border_relocator import BorderRelocator
 
 with timer.section("border_relocator_setup"):
@@ -857,8 +858,13 @@ mapper_indices_jnp = jnp.array(mapper_indices)
 # "grounds" it: it deletes one pixel's row and column and adds log(P_b), the log of
 # the block size. The determinant of the jittered matrix instead gives an evidence
 # 9.21 lower. Mirror the grounding with the inversion's own block bookkeeping.
-_grounded_indexes, log_det_regularization_offset = (
-    inversion._intrinsic_regularization_blocks
+_intrinsic_blocks = inversion._intrinsic_regularization_blocks
+_grounded_indexes = constant_mode.level_indexes_from(
+    regularization_matrix=np.asarray(inversion.regularization_matrix_reduced),
+    blocks=_intrinsic_blocks,
+)
+log_det_regularization_offset = float(
+    sum(np.log(params) for _, params in _intrinsic_blocks)
 )
 grounded_indices_jnp = jnp.array(np.delete(mapper_indices, _grounded_indexes))
 inv_recon_jnp = jnp.asarray(inversion.reconstruction)

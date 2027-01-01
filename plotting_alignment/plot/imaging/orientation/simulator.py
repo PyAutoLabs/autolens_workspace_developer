@@ -42,13 +42,12 @@ dataset_path = Path("dataset") / dataset_type / dataset_name
 """
 __Simulate__
 
-Simulate the image using a (y,x) grid with the adaptive over sampling scheme.
+Simulate the image using a (y,x) grid where every pixel is over sampled on a 16 x 16 sub-grid.
 """
-grid = al.Grid2DIterate.lp(
+grid = al.Grid2D.uniform(
     shape_native=(150, 150),
     pixel_scales=0.1,
-    fractional_accuracy=0.9999,
-    sub_steps=[2, 4, 8, 16],
+    over_sample_size=16,
 )
 
 """
@@ -121,7 +120,8 @@ __Output__
 
 Output the simulated dataset to the dataset path as .fits files.
 """
-dataset.output_to_fits(
+aplt.fits_imaging(
+    dataset=dataset,
     data_path=Path(dataset_path) / "data.fits",
     psf_path=Path(dataset_path) / "psf.fits",
     noise_map_path=Path(dataset_path) / "noise_map.fits",
@@ -135,7 +135,7 @@ Output a subplot of the simulated dataset, the image and the tracer's quantities
 """
 aplt.plot_array(array=dataset.data, output_path=dataset_path, output_format="png")
 aplt.subplot_tracer(
-    tracer=tracer, grid=grid.binned, output_path=dataset_path, output_format="png"
+    tracer=tracer, grid=grid, output_path=dataset_path, output_format="png"
 )
 
 """

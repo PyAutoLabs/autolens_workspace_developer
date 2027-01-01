@@ -32,7 +32,6 @@ slam_pipeline/               SLaM pipeline prototypes.
 source_science/              Source-plane reconstruction experiments.
 los/                         Line-of-sight modelling experiments.
 plotting_alignment/          Plotting / visualisation alignment work.
-scaling_relation_agg/        Scaling-relation aggregator prototypes.
 visualization_profiling/     Visualisation-pipeline profiling.
 dataset/                     Input data files.
 output/                      Model-fit results written here at runtime.
